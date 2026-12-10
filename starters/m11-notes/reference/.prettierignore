@@ -1,0 +1,7 @@
+# Создаются сами — форматировать не нужно
+.next
+next-env.d.ts
+playwright-report
+test-results
+package-lock.json
+AGENTS.md

@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+/* ===== Тема: цвета и шрифты макета =====
+   Из каждой переменной Tailwind делает классы: --color-clay → bg-clay, text-clay, border-clay…
+   Цвета записаны в oklch: светлота, насыщенность, оттенок. */
+
+@theme {
+  --color-clay: oklch(60.1% 0.143 38.4); /* #c65d3b — акцент */
+  --color-ink: oklch(27.6% 0.014 48.2); /* #2e2622 — текст */
+  --color-muted: oklch(50.6% 0.021 53.7); /* #6f625a — описания */
+  --color-sand: oklch(92.5% 0.024 69.6); /* #f1e4d6 — фон преимуществ */
+  --color-cream: oklch(97.8% 0.008 73.7); /* #fbf7f2 — фон страницы */
+
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Lora", serif;
+}
+
+/* ===== База: теги без классов =====
+   Слой base идёт раньше utilities, поэтому любой класс Tailwind сильнее этих правил. */
+
+@layer base {
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+  }
+
+  /* :where() обнуляет специфичность: заголовку можно поменять шрифт любым классом */
+  :where(h1, h2, h3) {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}
+
+/* ===== Компоненты: блоки по БЭМ, которые ещё не переписаны на Tailwind ===== */
+
+@layer components {
+  .wrapper {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .section-title {
+    margin-bottom: 2.5rem;
+    font-size: 2.5rem;
+  }
+
+  .logo {
+    font-family: "Lora", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #2e2622;
+    text-decoration: none;
+  }
+
+  .logo--light {
+    color: #fbf7f2;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.875rem 1.75rem;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #c65d3b;
+    cursor: pointer;
+  }
+
+  .button--small {
+    padding: 0.625rem 1.25rem;
+  }
+
+  .button--light {
+    color: #c65d3b;
+    background-color: #ffffff;
+  }
+
+  /* ===== Шапка ===== */
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #eadbcb;
+    background-color: #fbf7f2;
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__link {
+    color: #2e2622;
+    text-decoration: none;
+  }
+
+  /* ===== Первый экран ===== */
+
+  .hero {
+    padding: 4rem 0 6rem;
+  }
+
+  .hero__inner {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero__text {
+    flex: 1;
+  }
+
+  .hero__label {
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #c65d3b;
+  }
+
+  .hero__title {
+    margin-bottom: 1.5rem;
+    font-size: 3.5rem;
+  }
+
+  .hero__lead {
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+    color: #6f625a;
+  }
+
+  .hero__image {
+    width: 50%;
+    border-radius: 24px;
+  }
+
+  /* ===== Мастерская ===== */
+
+  .studio {
+    padding-bottom: 5rem;
+  }
+
+  .studio__inner {
+    position: relative;
+  }
+
+  .studio__image {
+    width: 100%;
+    border-radius: 24px;
+  }
+
+  .studio__note {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    width: 380px;
+    padding: 2rem;
+    border-radius: 16px;
+    background-color: #ffffff;
+  }
+
+  .studio__title {
+    margin-bottom: 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  .studio__text {
+    color: #6f625a;
+  }
+
+  /* ===== Подписка ===== */
+
+  .signup {
+    padding-bottom: 5rem;
+  }
+
+  .signup__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem;
+    border-radius: 24px;
+    color: #ffffff;
+    background-color: #c65d3b;
+  }
+
+  .signup__title {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+  }
+
+  .signup__form {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .signup__input {
+    width: 280px;
+    background-color: #ffffff;
+    padding: 0.875rem 1.25rem;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  /* ===== Подвал ===== */
+
+  .footer {
+    padding: 3rem 0;
+    color: #fbf7f2;
+    background-color: #2e2622;
+  }
+
+  .footer__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .footer__text {
+    margin-top: 0.5rem;
+    color: #cbbcb0;
+  }
+
+  .footer__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer__link {
+    color: #fbf7f2;
+    text-decoration: underline;
+  }
+
+  .footer__copy {
+    color: #cbbcb0;
+  }
+}

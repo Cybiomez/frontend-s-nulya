@@ -1,0 +1,111 @@
+@use "variables" as *;
+
+// Узкий экран: оглавление над уроком. Широкий: слева, прилипает при прокрутке.
+.layout {
+  display: grid;
+  gap: 2rem;
+  padding-top: 2rem;
+
+  @media (width >= $wide) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}
+
+.side {
+  @media (width >= $wide) {
+    position: sticky;
+    top: 4.5rem;
+    align-self: start;
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+  }
+}
+
+.toc {
+  font-size: 0.9375rem;
+
+  &__title {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__module {
+    margin: 1rem 0 0.25rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 0.25rem 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: var(--surface);
+      }
+
+      &[aria-current="page"] {
+        font-weight: 600;
+        color: var(--accent);
+        background-color: var(--surface);
+      }
+    }
+  }
+
+  &__extra a {
+    font-style: italic;
+  }
+}
+
+.lesson {
+  max-width: 46rem;
+
+  &__title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.875rem, 4vw, 2.5rem);
+  }
+
+  &__lead {
+    font-size: 1.1875rem;
+    color: var(--muted);
+  }
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+
+  &__link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    color: var(--text);
+    text-decoration: none;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: $radius;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &--next {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+
+  &__dir {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+}

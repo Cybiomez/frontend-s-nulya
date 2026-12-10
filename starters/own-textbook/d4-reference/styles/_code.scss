@@ -1,0 +1,26 @@
+@use "variables" as *;
+
+// Блоки кода: div.hl > pre > code. Цвета — по классам Pygments: короткие имена вроде .k, .s2, .c1.
+.hl pre {
+  margin-block: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  background-color: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: $radius;
+}
+
+.hl {
+  .c, .c1, .cm, .ch, .cs { color: light-dark(#6a737d, #8b949e); font-style: italic; } // комментарии
+  .k, .kc, .kd, .kn, .kr, .kt, .ow { color: light-dark(#cf222e, #ff7b72); } // ключевые слова
+  .s, .s1, .s2, .sb, .sd, .se, .si, .sr { color: light-dark(#0a3069, #a5d6ff); } // строки
+  .m, .mf, .mh, .mi, .mo { color: light-dark(#0550ae, #79c0ff); } // числа
+  .nt { color: light-dark(#116329, #7ee787); } // теги HTML
+  .na, .nc { color: light-dark(#953800, #ffa657); } // атрибуты HTML, классы CSS
+  .nb, .nf, .nx { color: light-dark(#8250df, #d2a8ff); } // встроенные имена и функции
+  .nd, .nv { color: light-dark(#0550ae, #79c0ff); } // декораторы, переменные
+  .err { color: inherit; } // Pygments иногда помечает «ошибкой» то, что не узнал
+}

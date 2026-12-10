@@ -1,0 +1,146 @@
+// Урок 6.Д: вход, загрузка, ошибки, «нет связи», имя ученика в шапке
+@use "variables" as *;
+
+.button {
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--surface);
+  cursor: pointer;
+  background-color: var(--accent);
+  border: 0;
+  border-radius: $radius;
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+// ----- Шапка: имя и «Выйти» -----
+
+.user {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--muted);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.logout {
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+// ----- Полоса «нет связи» -----
+
+.offline {
+  color: light-dark(#7a4a00, #ffd8a8);
+  background-color: light-dark(#fff4e0, #3a2a10);
+  border-bottom: 1px solid currentColor;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.5rem;
+  }
+
+  &__retry {
+    padding: 0.25rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+}
+
+// ----- Загрузка и ошибка на месте страницы -----
+
+.state {
+  padding-block: 4rem;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 0.5rem;
+  }
+
+  &__text {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+}
+
+// ----- Форма входа -----
+
+.login {
+  display: grid;
+  gap: 1rem;
+  max-width: 24rem;
+  margin: 3rem auto;
+  padding: $space;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: $radius;
+
+  &__title {
+    margin: 0;
+  }
+
+  &__lead {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  &__input {
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    background-color: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: $radius;
+  }
+
+  .button {
+    justify-self: start;
+  }
+
+  &__error {
+    margin: 0;
+    color: light-dark(#c62828, #ff8a80);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+// ----- Строка «Сохранено на сервере» под уроком -----
+
+.sync-note {
+  min-height: 1.5em;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}

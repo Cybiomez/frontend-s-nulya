@@ -1,0 +1,57 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $space;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: $space;
+  border: 1px solid var(--color-border);
+  border-radius: $radius;
+  background-color: var(--color-surface);
+
+  &__number {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  &__text {
+    flex-grow: 1;
+    color: var(--color-muted);
+  }
+
+  &__status {
+    align-self: flex-start;
+    @include pill(var(--color-muted), var(--color-bg));
+  }
+
+  &--current {
+    border-color: var(--color-accent);
+  }
+
+  // & можно поставить дважды: получится .lesson--current .lesson__status
+  &--current &__status {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+  }
+
+  &--done &__status {
+    color: var(--color-on-accent);
+    background-color: var(--color-done);
+  }
+}

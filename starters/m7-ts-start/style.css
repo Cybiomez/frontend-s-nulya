@@ -1,0 +1,178 @@
+/* Песочница модуля 7: поиск города. Оформление готово — уроки про TypeScript */
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#eef3f8, #161b22);
+  --color-surface: light-dark(#ffffff, #212833);
+  --color-text: light-dark(#1f2933, #e6edf3);
+  --color-muted: light-dark(#5b6774, #9aa7b4);
+  --color-accent: light-dark(#3178c6, #7ab7ff);
+  --color-on-accent: light-dark(#ffffff, #10151c);
+  --color-border: light-dark(#d5dee8, #33404f);
+  --color-danger: light-dark(#c62828, #ff8a80);
+  --color-warning: light-dark(#b26a00, #ffcc80);
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+.page__title {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.section-title {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Поиск */
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: inherit;
+  background-color: var(--color-surface);
+}
+
+/* Состояние: загрузка, ошибка, пусто */
+
+.status {
+  margin: 1rem 0;
+  color: var(--color-muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status--error {
+  color: var(--color-danger);
+}
+
+.status--empty {
+  color: var(--color-warning);
+}
+
+/* Найденные города */
+
+.cities {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.city:hover {
+  border-color: var(--color-accent);
+}
+
+.city__region {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Недавние города */
+
+.recent__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font: inherit;
+  color: inherit;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+/* Результат */
+
+.result {
+  margin: 1.5rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.result:empty {
+  display: none;
+}

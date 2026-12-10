@@ -1,0 +1,45 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: $container;
+  margin-inline: auto;
+  padding-inline: $space;
+}
+
+.button {
+  display: inline-block;
+  margin-block: 2rem 4rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background-color: var(--color-accent);
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  @include focus-ring;
+}

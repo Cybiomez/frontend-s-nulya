@@ -1,0 +1,24 @@
+// Медиазапрос mobile first: @include from($tablet) { … }
+@mixin from($width) {
+  @media (width >= $width) {
+    @content;
+  }
+}
+
+// Видимая рамка фокуса для клавиатуры
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 3px;
+  }
+}
+
+// Плашка-«пилюля»: бейджи, статусы
+@mixin pill($color, $background) {
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $color;
+  background-color: $background;
+}

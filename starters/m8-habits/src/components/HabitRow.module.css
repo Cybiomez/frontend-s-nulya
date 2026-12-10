@@ -1,0 +1,57 @@
+/* Строка привычки: название, семь дней, серия, удаление */
+
+.name {
+  min-width: 140px;
+  font-weight: 600;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+
+.day {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent-text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.day:disabled {
+  border-style: dashed;
+  opacity: 0.4;
+  cursor: default;
+}
+
+.done {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.today {
+  border-color: var(--accent);
+}
+
+.streak {
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.hot {
+  font-weight: 700;
+  color: var(--fire);
+}
+
+.remove {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.remove:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой учебник — Фронтенд с нуля</title>
+    <link rel="stylesheet" href="/styles/main.scss">
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrapper top__inner">
+        <a class="brand" href="index.html">Мой учебник</a>
+        <nav class="top__nav" aria-label="Главное меню">
+          <a href="#modules">Оглавление</a>
+          <a href="https://github.com/Cybiomez/mycelium-learn">Репозиторий</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <section class="hero">
+        <p class="kicker">Фронтенд с нуля</p>
+        <h1 class="hero__title">Учебник, который я собираю сам</h1>
+        <p class="hero__lead">
+          Те же уроки, что на официальном сайте, только интерфейс мой. Сейчас — вёрстка, данные вписаны руками.
+          В модуле 5 оживёт.
+        </p>
+      </section>
+
+      <!-- Места под прогресс. Сейчас числа вписаны руками, в 5.Д их посчитает JavaScript -->
+      <section class="dash" aria-label="Мой прогресс">
+        <a class="continue" href="lesson.html">
+          <span class="continue__label">Продолжить</span>
+          <span class="continue__where">Модуль 4, урок 4.3</span>
+          <span class="continue__title">CSS Modules и Tailwind</span>
+        </a>
+        <div class="total">
+          <p class="total__num">45%</p>
+          <p class="total__text">основной путь: 20 из 44 уроков</p>
+          <progress class="bar" max="44" value="20">20 из 44</progress>
+          <p class="total__extra">необязательные: 0 из 2</p>
+        </div>
+      </section>
+
+      <section class="modules" id="modules">
+        <h2 class="visually-hidden">Оглавление</h2>
+
+        <article class="module">
+          <header class="module__head">
+            <p class="module__num">Модуль 4</p>
+            <h3 class="module__title">Стили как в индустрии</h3>
+            <p class="module__lead">npm и Vite, SCSS, Tailwind, выкладка через GitHub Actions.</p>
+          </header>
+          <div class="module__progress">
+            <progress class="bar" max="4" value="2">2 из 4</progress>
+            <span>2 из 4</span>
+          </div>
+          <ol class="lessons">
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">4.1</span>Node-проекты и Vite<span class="lesson-link__done">✓</span></a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">4.2</span>SCSS и вложенность<span class="lesson-link__done">✓</span></a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">4.3</span>CSS Modules и Tailwind</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">4.4</span>Выкладка через GitHub Actions</a></li>
+            <li>
+              <a class="lesson-link lesson-link--extra" href="lesson.html"><span class="lesson-link__num">4.Д</span>Свой учебник — вёрстка оболочки<span class="badge">доп.</span></a>
+            </li>
+          </ol>
+        </article>
+
+        <article class="module">
+          <header class="module__head">
+            <p class="module__num">Модуль 5</p>
+            <h3 class="module__title">JavaScript</h3>
+            <p class="module__lead">Оживляем страницы: кнопки, формы, отметки «пройдено».</p>
+          </header>
+          <div class="module__progress">
+            <progress class="bar" max="10" value="0">0 из 10</progress>
+            <span>0 из 10</span>
+          </div>
+          <ol class="lessons">
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.1</span>JS в браузере и консоль</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.2</span>Переменные, типы, операторы</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.3</span>Условия и циклы</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.4</span>Функции</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.5</span>Массивы и объекты</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.6</span>DOM</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.7</span>События</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.8</span>Отладка</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.9</span>localStorage и проект «Список дел»</a></li>
+            <li><a class="lesson-link" href="lesson.html"><span class="lesson-link__num">5.10</span>Модули ES и Vite</a></li>
+            <li>
+              <a class="lesson-link lesson-link--extra" href="lesson.html"><span class="lesson-link__num">5.Д</span>Свой учебник — интерактивность<span class="badge">доп.</span></a>
+            </li>
+          </ol>
+        </article>
+
+        <article class="module module--soon">
+          <header class="module__head">
+            <p class="module__num">Модуль 6</p>
+            <h3 class="module__title">Асинхронность и API</h3>
+            <p class="module__lead">Пишется.</p>
+          </header>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrapper">Мой интерфейс к учебнику «Фронтенд с нуля»</div>
+    </footer>
+  </body>
+</html>

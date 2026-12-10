@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Загрузка, ошибки, пустые состояния</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="states.js"></script>
+</head>
+<body>
+  <h1>Загрузка, ошибки, пустые состояния</h1>
+  <p>Выберите, что загрузить, и нажмите «Загрузить». Все адреса — учебный сервер DummyJSON: он умеет нарочно тормозить и отвечать ошибками.</p>
+
+  <form class="controls">
+    <label for="scenario">Что загрузить</label>
+    <select id="scenario" name="scenario">
+      <option value="https://dummyjson.com/products?limit=5&amp;select=title,price">Товары — всё хорошо</option>
+      <option value="https://dummyjson.com/products?limit=5&amp;select=title,price&amp;delay=2000">Медленный сервер — 2 секунды</option>
+      <option value="https://dummyjson.com/products/search?q=qwertyzz&amp;select=title,price">Ничего не нашлось — пустой список</option>
+      <option value="https://dummyjson.com/products/99999">Нет такого — ошибка 404</option>
+      <option value="https://dummyjson.com/http/500">Сервер сломался — ошибка 500</option>
+      <option value="https://dummyjson.com/products?limit=5&amp;select=title,price&amp;delay=5000">Очень медленный — 5 секунд</option>
+      <option value="https://no-such-server.example/products">Сервер не найден</option>
+    </select>
+    <button type="submit">Загрузить</button>
+  </form>
+
+  <!-- role="status": программа чтения с экрана сама прочитает новый текст -->
+  <p class="status" role="status"></p>
+  <ul class="results"></ul>
+</body>
+</html>

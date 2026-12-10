@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Погода</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrapper top__inner">
+        <h1 class="top__title">Погода</h1>
+        <form class="search" role="search">
+          <label class="visually-hidden" for="city">Город</label>
+          <input
+            class="search__input"
+            id="city"
+            name="city"
+            type="search"
+            placeholder="Город, например Казань"
+            autocomplete="off"
+            required
+            minlength="2"
+          />
+          <button class="button" type="submit">Найти</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <!-- Избранные города: кнопки рисует JavaScript, пока их нет — блок спрятан -->
+      <section class="favorites" aria-labelledby="favorites-title" hidden>
+        <h2 class="section-title" id="favorites-title">Избранное</h2>
+        <ul class="favorites__list"></ul>
+      </section>
+
+      <!-- Загрузка, ошибки, «ничего не нашлось» -->
+      <p class="status" role="status"></p>
+
+      <!-- Найденные города: выбрать нужный -->
+      <ul class="cities" aria-label="Найденные города"></ul>
+
+      <!-- Погода сейчас и прогноз -->
+      <section class="weather" aria-label="Погода"></section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrapper">
+        Данные о погоде — <a href="https://open-meteo.com/">Open-Meteo.com</a>
+      </div>
+    </footer>
+  </body>
+</html>

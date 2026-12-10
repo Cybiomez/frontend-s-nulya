@@ -1,0 +1,48 @@
+/* Таблица привычек: строки — привычки, столбцы — дни недели */
+
+.scroll {
+  overflow-x: auto; /* на узком экране таблица прокручивается, а не ломает страницу */
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.corner {
+  text-align: left !important;
+}
+
+.weekday {
+  display: block;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.date {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.todayCol {
+  color: var(--accent);
+}
+
+.empty {
+  padding: 32px 16px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}

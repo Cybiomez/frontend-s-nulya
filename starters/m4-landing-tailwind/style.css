@@ -1,0 +1,355 @@
+/* ===== Общее ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2e2622;
+  background-color: #fbf7f2;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Lora", serif;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.section-title {
+  margin-bottom: 2.5rem;
+  font-size: 2.5rem;
+}
+
+.logo {
+  font-family: "Lora", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2e2622;
+  text-decoration: none;
+}
+
+.logo--light {
+  color: #fbf7f2;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: #c65d3b;
+  cursor: pointer;
+}
+
+.button--small {
+  padding: 0.625rem 1.25rem;
+}
+
+.button--light {
+  color: #c65d3b;
+  background-color: #ffffff;
+}
+
+/* ===== Шапка ===== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #eadbcb;
+  background-color: #fbf7f2;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.nav__list {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  color: #2e2622;
+  text-decoration: none;
+}
+
+/* ===== Первый экран ===== */
+
+.hero {
+  padding: 4rem 0 6rem;
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero__text {
+  flex: 1;
+}
+
+.hero__label {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #c65d3b;
+}
+
+.hero__title {
+  margin-bottom: 1.5rem;
+  font-size: 3.5rem;
+}
+
+.hero__lead {
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  color: #6f625a;
+}
+
+.hero__image {
+  width: 50%;
+  border-radius: 24px;
+}
+
+/* ===== Преимущества ===== */
+
+.features {
+  padding: 5rem 0;
+  background-color: #f1e4d6;
+}
+
+.features__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.feature__number {
+  margin-bottom: 1rem;
+  font-family: "Lora", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #c65d3b;
+}
+
+.feature__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.feature__text {
+  color: #6f625a;
+}
+
+/* ===== Курсы ===== */
+
+.courses {
+  padding: 5rem 0;
+}
+
+.courses__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.card__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #c65d3b;
+}
+
+.card__image {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: 1.5rem;
+}
+
+.card__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.375rem;
+}
+
+.card__text {
+  margin-bottom: 1rem;
+  color: #6f625a;
+}
+
+.card__price {
+  font-family: "Lora", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #c65d3b;
+}
+
+/* ===== Мастерская ===== */
+
+.studio {
+  padding-bottom: 5rem;
+}
+
+.studio__inner {
+  position: relative;
+}
+
+.studio__image {
+  width: 100%;
+  border-radius: 24px;
+}
+
+.studio__note {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  width: 380px;
+  padding: 2rem;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.studio__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+}
+
+.studio__text {
+  color: #6f625a;
+}
+
+/* ===== Подписка ===== */
+
+.signup {
+  padding-bottom: 5rem;
+}
+
+.signup__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem;
+  border-radius: 24px;
+  color: #ffffff;
+  background-color: #c65d3b;
+}
+
+.signup__title {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.signup__form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.signup__input {
+  width: 280px;
+  padding: 0.875rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ===== Подвал ===== */
+
+.footer {
+  padding: 3rem 0;
+  color: #fbf7f2;
+  background-color: #2e2622;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer__text {
+  margin-top: 0.5rem;
+  color: #cbbcb0;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link {
+  color: #fbf7f2;
+}
+
+.footer__copy {
+  color: #cbbcb0;
+}

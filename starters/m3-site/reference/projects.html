@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Учебные проекты Саши: вёрстка по макету и личный сайт">
+    <title>Проекты — Саша</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <!-- Шапка: одинаковая на всех страницах, меняется только aria-current -->
+    <header class="header">
+      <div class="header__inner container">
+        <a class="logo" href="index.html">Саша</a>
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html">Обо мне</a></li>
+            <li><a class="nav__link" href="projects.html" aria-current="page">Проекты</a></li>
+            <li><a class="nav__link" href="contact.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section">
+        <div class="container">
+          <h1>Проекты</h1>
+          <p class="section__lead">
+            Всё, что сделано в учебнике «Фронтенд с нуля». У каждого проекта есть код на
+            GitHub и работающий сайт.
+          </p>
+          <ul class="projects">
+            <li>
+              <article class="card">
+                <div class="card__inner">
+                  <img
+                    class="card__image"
+                    src="images/project-landing-600.webp"
+                    srcset="images/project-landing-600.webp 600w, images/project-landing-1200.webp 1200w"
+                    sizes="(width >= 40em) 28rem, 100vw"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                    alt="Первый экран лендинга «Круг»: заголовок и фото мастерской"
+                  >
+                  <div class="card__body">
+                    <h2 class="card__title">Лендинг «Круг»</h2>
+                    <p class="card__text">Страница гончарной мастерской по макету: Flexbox и Grid.</p>
+                    <p class="card__links">
+                      <a class="card__link" href="https://github.com/ваш-логин/landing" target="_blank">Код</a>
+                      <a class="card__link" href="https://ваш-логин.github.io/landing/" target="_blank">Сайт</a>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <div class="card__inner">
+                  <img
+                    class="card__image"
+                    src="images/project-about-600.webp"
+                    srcset="images/project-about-600.webp 600w, images/project-about-1200.webp 1200w"
+                    sizes="(width >= 40em) 28rem, 100vw"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                    alt="Этот сайт в тёмной теме на экране телефона"
+                  >
+                  <div class="card__body">
+                    <h2 class="card__title">Этот сайт</h2>
+                    <p class="card__text">
+                      Три страницы, адаптивная вёрстка, тёмная тема и форма связи.
+                    </p>
+                    <p class="card__links">
+                      <a class="card__link" href="https://github.com/ваш-логин/about-me" target="_blank">Код</a>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="card">
+                <div class="card__inner">
+                  <img
+                    class="card__image"
+                    src="images/project-first-600.webp"
+                    srcset="images/project-first-600.webp 600w, images/project-first-1200.webp 1200w"
+                    sizes="(width >= 40em) 28rem, 100vw"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                    alt="Первая страница: заголовок, абзац и картинка"
+                  >
+                  <div class="card__body">
+                    <h2 class="card__title">Первая страница</h2>
+                    <p class="card__text">Заголовок, абзац и картинка. С неё всё началось.</p>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text">© 2026 Саша. Сделано в учебнике «Фронтенд с нуля».</p>
+      </div>
+    </footer>
+  </body>
+</html>

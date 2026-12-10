@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личная страница Саши: кто я, чем увлекаюсь и чему учусь">
+  <title>Саша — личная страница</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Шапка: имя, подзаголовок и меню -->
+  <header class="header">
+    <h1>Саша</h1>
+    <p class="subtitle">Учусь фронтенд-разработке с нуля</p>
+    <nav>
+      <a class="nav-link" href="#about">Обо мне</a>
+      <a class="nav-link" href="#hobbies">Увлечения</a>
+      <a class="nav-link" href="#projects">Проекты</a>
+      <a class="nav-link" href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Обо мне -->
+    <section class="section" id="about">
+      <h2>Обо мне</h2>
+      <!-- В уроках здесь своё фото: src="images/avatar.jpg". В эталоне — картинка из интернета -->
+      <img class="avatar" src="https://picsum.photos/300/300" alt="Моё фото">
+      <p>Привет! Меня зовут Саша. Днём я работаю, а по вечерам учусь делать сайты.</p>
+      <p>Учусь по учебнику «Фронтенд с нуля», а непонятные слова ищу в <a href="https://doka.guide/" target="_blank">Доке</a>.</p>
+    </section>
+
+    <!-- Увлечения и планы -->
+    <section class="section" id="hobbies">
+      <h2>Чем увлекаюсь</h2>
+      <ul>
+        <li>Рисую акварелью</li>
+        <li>Пеку хлеб</li>
+        <li>Гуляю с собакой по парку</li>
+      </ul>
+      <h3>Планы на учёбу</h3>
+      <ol>
+        <li>Выложить эту страницу в интернет</li>
+        <li>Сверстать лендинг по макету</li>
+        <li>Сделать своё первое приложение</li>
+      </ol>
+    </section>
+
+    <!-- Проекты -->
+    <section class="section" id="projects">
+      <h2>Мои проекты</h2>
+      <article class="card">
+        <h3>Первая страница</h3>
+        <p>Заголовок, абзац и картинка. С неё всё началось.</p>
+      </article>
+      <article class="card">
+        <h3>Эта страница</h3>
+        <p>Личная страница на HTML и CSS, выложена через GitHub Pages.</p>
+        <a href="https://github.com/ваш-логин/about-me" target="_blank">Код на GitHub</a>
+      </article>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts">
+      <h2>Контакты</h2>
+      <ul>
+        <li><a href="mailto:sasha@example.com">sasha@example.com</a></li>
+        <li><a href="https://github.com/ваш-логин" target="_blank">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Саша. Сделано в учебнике «Фронтенд с нуля».</p>
+  </footer>
+</body>
+</html>

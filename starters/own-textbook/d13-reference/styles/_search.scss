@@ -1,0 +1,46 @@
+// Поиск по урокам на главной — урок 13.Д
+@use "variables" as *;
+
+.search {
+  margin-block: $space;
+  padding: $space;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: $radius;
+
+  &__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  &__input {
+    inline-size: 100%;
+    padding: 0.6rem 0.8rem;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  &__count {
+    margin: 0.75rem 0 0.25rem;
+    color: var(--muted);
+  }
+
+  &__results {
+    margin: 0;
+    padding-left: 1.25rem;
+    max-block-size: 20rem;
+    overflow-y: auto;
+  }
+
+  &__num {
+    color: var(--muted);
+  }
+
+  &__done {
+    color: var(--accent);
+  }
+}

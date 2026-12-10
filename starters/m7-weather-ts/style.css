@@ -1,0 +1,307 @@
+/* ===== Переменные и темы ===== */
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#eef3f8, #161b22);
+  --color-surface: light-dark(#ffffff, #212833);
+  --color-text: light-dark(#1f2933, #e6edf3);
+  --color-muted: light-dark(#5b6774, #9aa7b4);
+  --color-accent: light-dark(#1a73e8, #7ab7ff);
+  --color-on-accent: light-dark(#ffffff, #10151c);
+  --color-border: light-dark(#d5dee8, #33404f);
+  --color-danger: light-dark(#c62828, #ff8a80);
+  --color-warning: light-dark(#b26a00, #ffcc80);
+  --radius: 12px;
+}
+
+/* ===== Общее ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+.wrapper {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.section-title {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== Шапка и поиск ===== */
+
+.top {
+  padding-block: 1.5rem 1rem;
+}
+
+.top__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+}
+
+.top__title {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.search {
+  display: flex;
+  flex: 1 1 18rem;
+  gap: 0.5rem;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: inherit;
+  background-color: var(--color-surface);
+}
+
+.search__input:user-invalid {
+  border-color: var(--color-danger);
+}
+
+/* ===== Состояние: загрузка, ошибка, пусто ===== */
+
+.status {
+  margin: 1rem 0;
+  color: var(--color-muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status--error {
+  color: var(--color-danger);
+}
+
+.status--empty {
+  color: var(--color-warning);
+}
+
+/* ===== Избранное ===== */
+
+.favorites__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+}
+
+.chip__open,
+.chip__remove {
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.chip__remove {
+  padding-inline: 0.25rem 0.75rem;
+  color: var(--color-muted);
+}
+
+/* ===== Найденные города ===== */
+
+.cities {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.city:hover {
+  border-color: var(--color-accent);
+}
+
+.city__region {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* ===== Погода сейчас ===== */
+
+.weather {
+  margin-top: 1.5rem;
+}
+
+.now {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.now__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.now__place {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.now__region {
+  margin: 0;
+  flex-basis: 100%;
+  order: 3;
+  color: var(--color-muted);
+}
+
+.fav-toggle {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.fav-toggle[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.now__temp {
+  margin: 1rem 0 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.now__desc {
+  margin: 0.5rem 0;
+}
+
+.now__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+}
+
+/* ===== Прогноз по дням ===== */
+
+.days {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 7rem 2rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.day__temp {
+  font-weight: 600;
+}
+
+.day__rain {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* ===== Подвал ===== */
+
+.foot {
+  margin-top: 3rem;
+  padding-block: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}

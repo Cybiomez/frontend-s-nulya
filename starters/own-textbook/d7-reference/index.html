@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мой учебник — Фронтенд с нуля</title>
+    <link rel="stylesheet" href="/styles/main.scss" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrapper top__inner">
+        <a class="brand" href="#/">Мой учебник</a>
+        <nav class="top__nav" aria-label="Главное меню">
+          <a href="#/">Оглавление</a>
+          <!-- Имя ученика и «Выйти» — видны после входа -->
+          <span class="user" hidden>
+            <span class="user__name"></span>
+            <button class="logout" type="button">Выйти</button>
+          </span>
+          <button class="theme-toggle" type="button" aria-label="Сменить тему">◐</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Полоса «нет связи»: сервер учебника недоступен, показана запасная копия данных -->
+    <div class="offline" role="status" hidden>
+      <div class="wrapper offline__inner">
+        <span
+          >Нет связи с сервером учебника — показана копия данных. Отметки сохраняются только в этом
+          браузере.</span
+        >
+        <button class="offline__retry" type="button">Повторить</button>
+      </div>
+    </div>
+
+    <!-- Страницы рисует JavaScript: вход, главную или урок — смотря что в адресе после # и вошли ли вы -->
+    <div class="wrapper" id="app"></div>
+
+    <footer class="foot">
+      <div class="wrapper">Мой интерфейс к учебнику «Фронтенд с нуля»</div>
+    </footer>
+  </body>
+</html>

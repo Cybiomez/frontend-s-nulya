@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>План модуля 5 — с ошибками</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <p class="header__label">Фронтенд с нуля</p>
+      <h1 class="header__title">Модуль 5. JavaScript</h1>
+      <p class="header__progress">Пройдено: <span class="progress-count">0</span> из <span class="progress-total">0</span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="current">
+      <p class="current__label">Сейчас прохожу</p>
+      <h2 class="current__title">5.8 Отладка</h2>
+      <a class="current__link" href="https://learn.javascript.ru/debugging-chrome">Почитать по теме</a>
+    </section>
+
+    <h2 class="section-title">Уроки</h2>
+    <ul class="lessons"></ul>
+
+    <h2 class="section-title">Заметки</h2>
+    <form class="note-form">
+      <label class="note-form__label" for="note">Что запомнить</label>
+      <div class="note-form__row">
+        <input class="note-form__input" id="note" name="note" type="text" maxlength="80" required>
+        <button class="button" type="submit">Добавить</button>
+      </div>
+      <p class="note-form__hint"><span class="note-form__counter">0</span> из 80 символов</p>
+    </form>
+    <ul class="notes"></ul>
+  </main>
+</body>
+</html>

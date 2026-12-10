@@ -1,0 +1,26 @@
+// Цвета — CSS-переменные, а не переменные SCSS: тема меняется в браузере, без пересборки.
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f7f5f2;
+  --color-surface: #ffffff;
+  --color-text: #24211f;
+  --color-muted: #6b625c;
+  --color-accent: #3d5afe;
+  --color-done: #2e7d32;
+  --color-border: #e4dfd9;
+  --color-on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1b1a19;
+    --color-surface: #262422;
+    --color-text: #f1ede9;
+    --color-muted: #b3aaa3;
+    --color-accent: #8c9eff;
+    --color-done: #81c784;
+    --color-border: #3a3633;
+    --color-on-accent: #1b1a19;
+  }
+}

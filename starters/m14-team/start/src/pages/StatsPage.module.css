@@ -1,0 +1,39 @@
+/* Статистика: таблица по привычкам */
+
+.title {
+  margin-bottom: 8px;
+}
+
+.total {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.bar {
+  width: 80px;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}

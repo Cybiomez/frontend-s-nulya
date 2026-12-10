@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Личная страница Саши: кто я, чем увлекаюсь и чему учусь">
+    <title>Саша — личная страница</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <!-- Шапка: одинаковая на всех страницах, меняется только aria-current -->
+    <header class="header">
+      <div class="header__inner container">
+        <a class="logo" href="index.html">Саша</a>
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="index.html" aria-current="page">Обо мне</a></li>
+            <li><a class="nav__link" href="projects.html">Проекты</a></li>
+            <li><a class="nav__link" href="contact.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Первый экран: фото и рассказ о себе -->
+      <section class="hero">
+        <div class="hero__inner container">
+          <!-- В уроках здесь своё фото в двух размерах, урок 3.3 -->
+          <picture>
+            <source
+              type="image/avif"
+              srcset="images/avatar-320.avif 320w, images/avatar-640.avif 640w"
+              sizes="(width >= 48em) 15rem, 12rem"
+            >
+            <img
+              class="hero__photo"
+              src="images/avatar-320.webp"
+              srcset="images/avatar-320.webp 320w, images/avatar-640.webp 640w"
+              sizes="(width >= 48em) 15rem, 12rem"
+              width="320"
+              height="320"
+              alt="Саша на прогулке в парке"
+            >
+          </picture>
+          <div class="hero__text">
+            <h1>Саша</h1>
+            <p class="hero__subtitle">Учусь фронтенд-разработке с нуля</p>
+            <p>
+              Привет! Днём я работаю, а по вечерам учусь делать сайты. Эта страница начиналась
+              как одна колонка текста, а теперь подстраивается под любой экран и умеет тёмную
+              тему.
+            </p>
+            <a class="button" href="contact.html">Написать мне</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Увлечения и планы -->
+      <section class="section">
+        <div class="container">
+          <h2>Чем увлекаюсь</h2>
+          <ul class="list">
+            <li class="list__item">Рисую акварелью</li>
+            <li class="list__item">Пеку хлеб</li>
+            <li class="list__item">Гуляю с собакой по парку</li>
+          </ul>
+          <h3>Планы на учёбу</h3>
+          <ol class="list">
+            <li class="list__item">Сделать свой сайт адаптивным</li>
+            <li class="list__item">Выучить JavaScript</li>
+            <li class="list__item">Сделать своё первое приложение</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Последний проект: та же карточка, что на странице проектов -->
+      <section class="section">
+        <div class="container">
+          <h2>Последний проект</h2>
+          <article class="card">
+            <div class="card__inner">
+              <img
+                class="card__image"
+                src="images/project-landing-600.webp"
+                srcset="images/project-landing-600.webp 600w, images/project-landing-1200.webp 1200w"
+                sizes="(width >= 60em) 23rem, 100vw"
+                width="600"
+                height="400"
+                alt="Первый экран лендинга «Круг»: заголовок и фото мастерской"
+              >
+              <div class="card__body">
+                <h3 class="card__title">Лендинг «Круг»</h3>
+                <p class="card__text">Страница гончарной мастерской по макету: Flexbox и Grid.</p>
+                <p class="card__links">
+                  <a class="card__link" href="https://github.com/ваш-логин/landing" target="_blank">Код</a>
+                  <a class="card__link" href="https://ваш-логин.github.io/landing/" target="_blank">Сайт</a>
+                </p>
+              </div>
+            </div>
+          </article>
+          <p class="section__more"><a href="projects.html">Все проекты</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text">© 2026 Саша. Сделано в учебнике «Фронтенд с нуля».</p>
+      </div>
+    </footer>
+  </body>
+</html>

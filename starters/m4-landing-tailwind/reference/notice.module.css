@@ -1,0 +1,10 @@
+/* CSS Module: имя .notice станет уникальным, например _notice_a1b2c_1,
+   и не столкнётся с классом notice где-нибудь ещё на странице */
+.notice {
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-cream);
+  background-color: var(--color-ink);
+}

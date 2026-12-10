@@ -1,0 +1,85 @@
+/* Страница привычки: цифры, календарь на четыре недели, удаление */
+
+.title {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.facts div {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+/* Семь столбцов — неделя в строку */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  width: 100%;
+  padding: 6px 2px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.weekday {
+  display: block;
+  color: var(--muted);
+}
+
+.done {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent);
+}
+
+.done .weekday {
+  color: inherit;
+}
+
+.today {
+  border-color: var(--accent);
+}
+
+.remove {
+  padding: 8px 16px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+  background: transparent;
+  cursor: pointer;
+}

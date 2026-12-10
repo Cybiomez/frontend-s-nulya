@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Поиск города</title>
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="page__title">Поиск города</h1>
+
+      <form class="search" role="search">
+        <label class="visually-hidden" for="city">Город</label>
+        <input
+          class="search__input"
+          id="city"
+          name="city"
+          type="search"
+          placeholder="Город, например Казань"
+          autocomplete="off"
+          required
+          minlength="2"
+        />
+        <button class="button" type="submit">Найти</button>
+      </form>
+
+      <!-- Недавние города: появятся в уроке 7.5, пока блок спрятан -->
+      <section class="recent" aria-labelledby="recent-title" hidden>
+        <h2 class="section-title" id="recent-title">Недавние</h2>
+        <ul class="recent__list"></ul>
+      </section>
+
+      <!-- Загрузка, ошибки, «ничего не нашлось» -->
+      <p class="status" role="status"></p>
+
+      <!-- Найденные города -->
+      <ul class="cities" aria-label="Найденные города"></ul>
+
+      <!-- Температура выбранного города -->
+      <p class="result"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

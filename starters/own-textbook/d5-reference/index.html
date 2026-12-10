@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой учебник — Фронтенд с нуля</title>
+    <link rel="stylesheet" href="/styles/main.scss">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrapper top__inner">
+        <a class="brand" href="#/">Мой учебник</a>
+        <nav class="top__nav" aria-label="Главное меню">
+          <a href="#/">Оглавление</a>
+          <button class="theme-toggle" type="button" aria-label="Сменить тему">◐</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Страницы рисует JavaScript: главную или урок — смотря что в адресе после # -->
+    <div class="wrapper" id="app"></div>
+
+    <footer class="foot">
+      <div class="wrapper">Мой интерфейс к учебнику «Фронтенд с нуля»</div>
+    </footer>
+  </body>
+</html>

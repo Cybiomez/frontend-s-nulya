@@ -1,0 +1,242 @@
+/* Песочница «Мои города» (уроки 8.2–8.7): общее оформление.
+   Классы — по БЭМ, как в модуле 2. В уроке 8.7 стили карточки переедут в CSS Modules */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --text: #24211d;
+  --muted: #6b645b;
+  --accent: #2f6f5e;
+  --accent-soft: #e3f0eb;
+  --danger: #b3412e;
+  --border: #e2ddd3;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.wrapper {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* ---------- Шапка и подвал ---------- */
+
+.header {
+  padding-block: 40px 24px;
+}
+
+.header__title {
+  font-size: 2.25rem;
+}
+
+.header__lead {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 48px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- Разделы ---------- */
+
+.section {
+  margin-top: 32px;
+}
+
+.section__title {
+  margin-bottom: 16px;
+  font-size: 1.375rem;
+}
+
+.empty {
+  padding: 24px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Карточки городов ---------- */
+
+.cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.card--selected {
+  border-color: var(--accent);
+}
+
+.card__name {
+  font-size: 1.25rem;
+}
+
+.card__note {
+  color: var(--muted);
+}
+
+.card__note summary {
+  cursor: pointer;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  background: #f1ece2;
+  color: var(--muted);
+}
+
+.badge--visited {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- Кнопки ---------- */
+
+.button {
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button--ghost {
+  color: var(--accent);
+  background: transparent;
+}
+
+.button--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: transparent;
+}
+
+/* ---------- Сводка ---------- */
+
+.summary {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* ---------- Форма ---------- */
+
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.form__field {
+  display: grid;
+  gap: 4px;
+}
+
+.form__input {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.form__input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.form__error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.form__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Погода ---------- */
+
+.weather {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.weather__temp {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status--error {
+  color: var(--danger);
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Каталог</h1>
+    <p class="page__lead">Товары с учебного сервера DummyJSON — названия на английском.</p>
+
+    <form class="filters" role="search">
+      <div class="filters__field">
+        <label for="query">Поиск</label>
+        <input id="query" name="query" type="search" placeholder="Например, phone" autocomplete="off">
+      </div>
+      <div class="filters__field">
+        <label for="category">Категория</label>
+        <select id="category" name="category">
+          <option value="">Все категории</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="status" role="status"></p>
+    <ul class="products"></ul>
+
+    <nav class="pager" aria-label="Страницы каталога">
+      <button class="pager__prev" type="button">← Назад</button>
+      <span class="pager__info"></span>
+      <button class="pager__next" type="button">Дальше →</button>
+    </nav>
+  </main>
+</body>
+</html>

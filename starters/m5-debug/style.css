@@ -1,0 +1,201 @@
+/* ===== Переменные и темы ===== */
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f4f1ec;
+  --color-surface: #ffffff;
+  --color-text: #2b2d42;
+  --color-muted: #5f6270;
+  --color-accent: #3d5afe;
+  --color-on-accent: #ffffff;
+  --color-border: #e0dcd5;
+  --color-done: #2e7d32;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1c1d24;
+    --color-surface: #262833;
+    --color-text: #ecebe8;
+    --color-muted: #a9acb8;
+    --color-accent: #8c9eff;
+    --color-on-accent: #1c1d24;
+    --color-border: #3b3d4b;
+    --color-done: #81c784;
+  }
+}
+
+/* ===== Общее ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.container {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section-title {
+  margin-block: 2rem 0.75rem;
+  font-size: 1.25rem;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* ===== Шапка ===== */
+
+.header {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.header__label {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.header__title {
+  margin: 0;
+}
+
+.header__progress {
+  margin: 0.25rem 0 0;
+}
+
+/* ===== Текущий урок ===== */
+
+.current {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+
+.current__label {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.current__title {
+  margin: 0 0 0.5rem;
+}
+
+.current__link {
+  color: var(--color-accent);
+}
+
+/* «Важный» вид карточки: класс добавляется из JavaScript в уроке 5.6 */
+.current--highlight {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.current--highlight .current__label,
+.current--highlight .current__link {
+  color: inherit;
+}
+
+/* ===== Уроки ===== */
+
+.lessons {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  user-select: none;
+}
+
+.lesson::before {
+  content: "○";
+  color: var(--color-muted);
+}
+
+.lesson__number {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson--done {
+  border-color: var(--color-done);
+}
+
+.lesson--done::before {
+  content: "✓";
+  color: var(--color-done);
+}
+
+.lesson--done .lesson__title {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+/* ===== Заметки ===== */
+
+.note-form__label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.note-form__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.note-form__input {
+  flex-grow: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.note-form__hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.note-form__hint--limit {
+  color: #c62828;
+}
+
+.notes {
+  padding-left: 1.25rem;
+}

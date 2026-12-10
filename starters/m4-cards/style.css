@@ -1,0 +1,177 @@
+/* ===== Переменные и темы ===== */
+
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f7f5f2;
+  --color-surface: #ffffff;
+  --color-text: #24211f;
+  --color-muted: #6b625c;
+  --color-accent: #3d5afe;
+  --color-done: #2e7d32;
+  --color-border: #e4dfd9;
+  --color-on-accent: #ffffff;
+
+  --radius: 16px;
+  --space: 1.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1b1a19;
+    --color-surface: #262422;
+    --color-text: #f1ede9;
+    --color-muted: #b3aaa3;
+    --color-accent: #8c9eff;
+    --color-done: #81c784;
+    --color-border: #3a3633;
+    --color-on-accent: #1b1a19;
+  }
+}
+
+/* ===== Общее ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: var(--space);
+}
+
+.button {
+  display: inline-block;
+  margin-block: 2rem 4rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background-color: var(--color-accent);
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* ===== Шапка ===== */
+
+.header {
+  padding-block: 3rem 2rem;
+}
+
+.header__label {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.header__title {
+  margin-block: 0.5rem 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+
+.header__lead {
+  max-width: 36rem;
+  color: var(--color-muted);
+}
+
+/* ===== Уроки ===== */
+
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.lesson__number {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.lesson__title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.lesson__text {
+  flex-grow: 1;
+  color: var(--color-muted);
+}
+
+.lesson__status {
+  align-self: flex-start;
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background-color: var(--color-bg);
+}
+
+.lesson--current {
+  border-color: var(--color-accent);
+}
+
+.lesson--current .lesson__status {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.lesson--done .lesson__status {
+  color: var(--color-on-accent);
+  background-color: var(--color-done);
+}
+
+/* ===== Подвал ===== */
+
+.footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+/* ===== Широкие экраны ===== */
+
+@media (width >= 48em) {
+  .header {
+    padding-block: 5rem 3rem;
+  }
+}

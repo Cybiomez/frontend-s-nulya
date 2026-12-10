@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Список дел</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main class="todo">
+    <h1 class="todo__title">Список дел</h1>
+
+    <form class="todo-form">
+      <label class="visually-hidden" for="todo-text">Новое дело</label>
+      <input class="todo-form__input" id="todo-text" name="text" type="text" placeholder="Что нужно сделать?" maxlength="100" autocomplete="off" required>
+      <button class="button" type="submit">Добавить</button>
+    </form>
+
+    <ul class="todo-list"></ul>
+
+    <p class="todo-empty">Дел пока нет. Добавьте первое!</p>
+    <p class="todo-footer">Осталось сделать: <span class="todo-count">0</span></p>
+  </main>
+</body>
+</html>

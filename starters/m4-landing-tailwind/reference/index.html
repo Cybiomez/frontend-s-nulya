@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Круг — гончарная мастерская</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header__inner wrapper">
+        <a class="logo" href="#">Круг</a>
+        <nav class="nav">
+          <ul class="nav__list">
+            <li class="nav__item"><a class="nav__link" href="#features">Почему мы</a></li>
+            <li class="nav__item"><a class="nav__link" href="#courses">Курсы</a></li>
+            <li class="nav__item"><a class="nav__link" href="#studio">Мастерская</a></li>
+            <li class="nav__item"><a class="nav__link" href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button button--small" href="#signup">Записаться</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Плашка на CSS Modules: класс ей ставит main.js -->
+      <p id="notice">Новый набор в базовый курс — с 1 марта</p>
+
+      <!-- Первый экран -->
+      <section class="hero">
+        <div class="hero__inner wrapper">
+          <div class="hero__text">
+            <p class="hero__label">Гончарная мастерская для взрослых</p>
+            <h1 class="hero__title">Глина, которая успокаивает</h1>
+            <p class="hero__lead">
+              Садитесь за гончарный круг, даже если никогда не держали в руках глину. За два часа
+              получится первая чашка, а через неделю её можно забрать из печи.
+            </p>
+            <a class="button" href="#signup">Записаться на пробное занятие</a>
+          </div>
+          <img
+            class="hero__image"
+            src="https://picsum.photos/seed/krug-hero/560/460"
+            alt="Руки мастера над гончарным кругом"
+            width="560"
+            height="460"
+          >
+        </div>
+      </section>
+
+      <!-- Преимущества: четыре равные колонки — на Tailwind -->
+      <section class="bg-sand py-20" id="features">
+        <div class="wrapper">
+          <h2 class="section-title">Почему у нас спокойно</h2>
+          <ul class="grid grid-cols-4 gap-6">
+            <li class="rounded-2xl bg-white p-6">
+              <p class="mb-4 font-serif text-3xl font-bold text-clay">01</p>
+              <h3 class="mb-2 text-xl">Всё включено</h3>
+              <p class="text-muted">Глина, фартук, инструменты и обжиг уже в цене. Приходите в том, что не жалко.</p>
+            </li>
+            <li class="rounded-2xl bg-white p-6">
+              <p class="mb-4 font-serif text-3xl font-bold text-clay">02</p>
+              <h3 class="mb-2 text-xl">До шести человек</h3>
+              <p class="text-muted">Маленькие группы: мастер успевает подойти к каждому и поправить руки.</p>
+            </li>
+            <li class="rounded-2xl bg-white p-6">
+              <p class="mb-4 font-serif text-3xl font-bold text-clay">03</p>
+              <h3 class="mb-2 text-xl">Своя печь</h3>
+              <p class="text-muted">Обжигаем работы сами и глазуруем вместе с вами. Через неделю всё готово.</p>
+            </li>
+            <li class="rounded-2xl bg-white p-6">
+              <p class="mb-4 font-serif text-3xl font-bold text-clay">04</p>
+              <h3 class="mb-2 text-xl">Вечером и в выходные</h3>
+              <p class="text-muted">Занятия с 10 до 22 каждый день. Пропустили — переносим без доплаты.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Курсы: сетка карточек — на Tailwind -->
+      <section class="py-20" id="courses">
+        <div class="wrapper">
+          <h2 class="section-title">Курсы и занятия</h2>
+          <ul class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+            <li class="relative overflow-hidden rounded-2xl bg-white">
+              <span class="absolute top-4 left-4 rounded-full bg-clay px-3 py-1 text-sm font-semibold text-white">Хит</span>
+              <img
+                class="aspect-3/2 object-cover"
+                src="https://picsum.photos/seed/krug-course-1/600/400"
+                alt="Первая чашка на гончарном круге"
+                width="600"
+                height="400"
+              >
+              <div class="p-6">
+                <h3 class="mb-2 text-[1.375rem]">Пробное занятие</h3>
+                <p class="mb-4 text-muted">Два часа за кругом с мастером. Сделаете чашку или пиалу и выберете глазурь.</p>
+                <p class="font-serif text-2xl font-bold text-clay">1 500 ₽</p>
+              </div>
+            </li>
+            <li class="relative overflow-hidden rounded-2xl bg-white">
+              <img
+                class="aspect-3/2 object-cover"
+                src="https://picsum.photos/seed/krug-course-2/600/400"
+                alt="Полка с готовой посудой"
+                width="600"
+                height="400"
+              >
+              <div class="p-6">
+                <h3 class="mb-2 text-[1.375rem]">Базовый курс</h3>
+                <p class="mb-4 text-muted">Восемь занятий: центровка, цилиндр, тарелка, ручки и глазурь. В конце — свой сервиз.</p>
+                <p class="font-serif text-2xl font-bold text-clay">12 000 ₽</p>
+              </div>
+            </li>
+            <li class="relative overflow-hidden rounded-2xl bg-white">
+              <img
+                class="aspect-3/2 object-cover"
+                src="https://picsum.photos/seed/krug-course-3/600/400"
+                alt="Два человека лепят вместе"
+                width="600"
+                height="400"
+              >
+              <div class="p-6">
+                <h3 class="mb-2 text-[1.375rem]">Вдвоём</h3>
+                <p class="mb-4 text-muted">Занятие для пары или друзей: один круг на двоих, чай и общая работа на память.</p>
+                <p class="font-serif text-2xl font-bold text-clay">3 200 ₽</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Мастерская: картинка с наложенной карточкой -->
+      <section class="studio" id="studio">
+        <div class="wrapper">
+          <div class="studio__inner">
+            <img
+              class="studio__image"
+              src="https://picsum.photos/seed/krug-studio/1072/480"
+              alt="Мастерская с гончарными кругами"
+              width="1072"
+              height="480"
+            >
+            <div class="studio__note">
+              <h2 class="studio__title">Открытая мастерская по пятницам</h2>
+              <p class="studio__text">
+                С 18 до 22 круги свободны для всех, кто прошёл базовый курс. Можно доделать работу
+                или просто посидеть с глиной.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Подписка -->
+      <section class="signup" id="signup">
+        <div class="wrapper">
+          <div class="signup__inner">
+            <div class="signup__text">
+              <h2 class="signup__title">Первое занятие — 1 500 ₽</h2>
+              <p class="signup__lead">
+                Оставьте почту: пришлём расписание на две недели вперёд. Без рассылок.
+              </p>
+            </div>
+            <form class="signup__form" action="#">
+              <input
+                class="signup__input"
+                type="email"
+                name="email"
+                placeholder="Ваша почта"
+                aria-label="Ваша почта"
+              >
+              <button class="button button--light" type="submit">Получить расписание</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer" id="contacts">
+      <div class="footer__inner wrapper">
+        <div class="footer__about">
+          <a class="logo logo--light" href="#">Круг</a>
+          <p class="footer__text">Гончарная мастерская. Глиняная улица, 12</p>
+        </div>
+        <ul class="footer__contacts">
+          <li><a class="footer__link" href="tel:+70000000000">+7 000 000-00-00</a></li>
+          <li><a class="footer__link" href="mailto:hello@example.com">hello@example.com</a></li>
+          <li>Каждый день с 10 до 22</li>
+        </ul>
+        <p class="footer__copy">© 2026 «Круг». Учебный проект</p>
+      </div>
+    </footer>
+  </body>
+</html>

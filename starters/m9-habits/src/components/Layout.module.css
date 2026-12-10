@@ -1,0 +1,71 @@
+/* Макет: шапка с меню, страница, подвал. Модуль 9 — бывший App.module.css из 8.8 плюс меню */
+
+.app {
+  max-width: 880px;
+  margin-inline: auto;
+  padding: 32px 16px 48px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.today {
+  margin: 0;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* NavLink сам ставит класс active ссылке на открытую страницу. В CSS Modules чужой класс — через :global */
+.nav a:global(.active) {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.user {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user img {
+  border-radius: 50%;
+}
+
+.logout {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}

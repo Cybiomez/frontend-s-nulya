@@ -1,0 +1,84 @@
+@use "variables" as *;
+
+// Узкий экран: оглавление над уроком. Широкий: слева, прилипает при прокрутке.
+.layout {
+  display: grid;
+  gap: 2rem;
+  padding-top: 2rem;
+
+  @media (width >= $wide) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}
+
+.side {
+  @media (width >= $wide) {
+    position: sticky;
+    top: 4.5rem;
+    align-self: start;
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+  }
+}
+
+// Оглавление: модули — раскрывающиеся details, внутри тот же список уроков, что на главной
+.toc {
+  font-size: 0.9375rem;
+
+  &__module {
+    padding: 0.5rem 0;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .lesson-link {
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+.lesson {
+  max-width: 46rem;
+
+  &__title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.875rem, 4vw, 2.5rem);
+  }
+
+  &__lead {
+    font-size: 1.1875rem;
+    color: var(--muted);
+  }
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+
+  &__link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    color: var(--text);
+    text-decoration: none;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: $radius;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &--next {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+
+  &__dir {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+}

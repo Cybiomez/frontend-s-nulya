@@ -1,0 +1,68 @@
+// Страница статистики — урок 13.Д: три карточки с итогами и столбики за 14 дней на CSS, без библиотек
+@use "variables" as *;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: $space;
+
+  &__card {
+    padding: $space;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: $radius;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__num {
+    font-family: var(--font-head);
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  &__note {
+    margin-top: 0.25rem !important;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+}
+
+.chart {
+  margin-block: 2rem;
+
+  &__bars {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 0.25rem;
+    align-items: end;
+    block-size: 10rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__day {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    block-size: 100%;
+  }
+
+  &__bar {
+    inline-size: 100%;
+    min-block-size: 2px; // пустой день — тонкая черта, а не пустота
+    max-block-size: calc(100% - 1.25rem); // место под подпись дня
+    background-color: var(--accent);
+    border-radius: 4px 4px 0 0;
+  }
+
+  &__label {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+}

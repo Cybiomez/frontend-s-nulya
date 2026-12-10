@@ -1,0 +1,68 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #999;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+select,
+button {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* Строка состояния: цвет полоски слева — по модификатору */
+.status {
+  min-height: 1.5em;
+  margin-block: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.status:empty {
+  padding: 0;
+}
+
+.status--loading {
+  border-color: #888;
+  color: #555;
+}
+
+.status--ok {
+  border-color: #2e7d32;
+}
+
+.status--empty {
+  border-color: #f9a825;
+}
+
+.status--error {
+  border-color: #c62828;
+  background: #fdecea;
+  color: #8e1c1c;
+}

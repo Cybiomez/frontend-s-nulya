@@ -1,0 +1,103 @@
+@use "variables" as *;
+
+// HTML урока из data/lessons/*.json. Его разметку мы не выбираем — только оформляем.
+.content {
+  h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.5rem;
+  }
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    font-family: var(--font-code);
+    font-size: 0.9em;
+    background-color: var(--code-bg);
+    border-radius: 4px;
+  }
+
+  // Таблица шире экрана прокручивается сама по себе, а не вместе со страницей
+  table {
+    display: block;
+    max-width: 100%;
+    margin-block: 1.5rem;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--line);
+  }
+
+  th {
+    background-color: var(--surface);
+  }
+
+  // Чек-лист «Готово, когда»
+  .task-list {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .task-list-item {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin-block: 0.375rem;
+
+    input {
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      transform: scale(1.2);
+    }
+  }
+}
+
+// Callout-блоки: div.callout.c-<тип> (заголовок .ct) и details.callout (заголовок summary).
+// Внутри: .ci — значок, .cb — текст блока. Цвет у каждого типа свой, остальное общее.
+.callout {
+  --c: var(--muted);
+
+  margin-block: 1.25rem;
+  background-color: color-mix(in oklch, var(--c) 9%, var(--surface));
+  border-inline-start: 4px solid var(--c);
+  border-radius: $radius;
+
+  .ct,
+  summary {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+  }
+
+  .cb {
+    padding: 0 1rem 0.25rem;
+
+    > :first-child {
+      margin-top: 0;
+    }
+  }
+
+  .ci {
+    margin-right: 0.25rem;
+  }
+}
+
+details.callout {
+  summary {
+    cursor: pointer;
+  }
+
+  &:not([open]) summary {
+    padding-bottom: 0.75rem;
+  }
+}
+
+.c-example { --c: #7048e8; }
+.c-check { --c: #2b8a3e; }
+.c-bug { --c: #e8590c; }
+.c-tip { --c: #f59f00; }
+.c-info { --c: #1c7ed6; }
+.c-warning { --c: #e03131; }

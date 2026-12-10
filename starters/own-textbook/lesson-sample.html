@@ -1,0 +1,102 @@
+<!-- Кусок урока 4.3 в той же разметке, что в data/lessons/*.json (поле html): по одному примеру каждого блока. -->
+<div class="callout c-example"><div class="ct"><span class="ci">🎯</span> Что получится</div><div class="cb"><p>Лендинг «Круг» из модуля 2, у которого секции «Почему у нас спокойно» и «Курсы и занятия» свёрстаны классами Tailwind, а их правила исчезли из <code>style.css</code>. Цвета макета записаны в теме Tailwind в формате <code>oklch</code>, остальные стили аккуратно разложены по слоям. Над первым экраном — тёмная плашка «Новый набор», класс которой выглядит как <code>_notice_1od81_1</code>.</p></div></div>
+
+<h2>Шаг 1. Лендинг как Node-проект</h2>
+<p>Обновите репозиторий учебника и возьмите стартовый набор:</p>
+<div class="hl"><pre><span></span><code><span class="nb">cd </span><span class="p">~\</span><span class="n">projects</span><span class="p">\</span><span class="n">frontend-s-nulya</span>
+<span class="n">git</span> <span class="n">pull</span>
+<span class="nb">cd </span><span class="p">..</span>
+<span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="n">frontend-s-nulya</span><span class="p">\</span><span class="n">starters</span><span class="p">\</span><span class="n">m4-landing-tailwind</span> <span class="n">landing-tailwind</span>
+</code></pre></div>
+<p>Откройте <code>landing-tailwind</code> в VS Code, удалите папку <code>reference</code>. Это эталон лендинга из модуля 2 — <code>index.html</code> и <code>style.css</code>, — только уже с <code>package.json</code> и <code>package-lock.json</code>. Так обычно и выглядит чужой проект, который вы забрали с GitHub: <code>node_modules</code> в нём нет. Поставьте всё по lock-файлу и запустите:</p>
+<div class="hl"><pre><span></span><code><span class="n">npm</span> <span class="n">install</span>
+<span class="n">npm</span> <span class="n">run</span> <span class="n">dev</span>
+</code></pre></div>
+<div class="callout c-check"><div class="ct"><span class="ci">✅</span> Должно получиться</div><div class="cb"><p>На <code>http://localhost:5173</code> — знакомый лендинг: шапка, первый экран с фото, четыре преимущества, три карточки курсов, мастерская, подписка, подвал.</p></div></div>
+
+<details class="callout c-bug"><summary><span class="ci">🛠</span> Не получилось?</summary><div class="cb"><ul>
+<li><strong>Страница совсем без стилей Tailwind, ничего не поменялось.</strong> Vite не видит плагин: файл называется не <code>vite.config.js</code> или лежит не рядом с <code>package.json</code>. Остановите сервер и запустите снова — Vite читает настройки при старте.</li>
+<li><strong><code>Cannot find package '@tailwindcss/vite'</code>.</strong> Пакет не поставился. Выполните команду установки ещё раз в папке <code>landing-tailwind</code>.</li>
+<li><strong><code>SyntaxError: Cannot use import statement outside a module</code>.</strong> В <code>package.json</code> нет <code>"type": "module"</code>. В стартовом наборе он есть — проверьте, не удалился ли.</li>
+<li><strong>Replace in Files заменил что-то лишнее.</strong> <code>Ctrl+Z</code> в каждом изменённом файле или <strong>Discard Changes</strong> в Source Control. Перед заменой посмотрите список совпадений под полями: их должно быть восемь — семь в <code>index.html</code> и одно в <code>style.css</code>.</li>
+</ul></div></details>
+
+<p>Файл <code>vite.config.js</code>:</p>
+<div class="hl"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;vite&quot;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">tailwindcss</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@tailwindcss/vite&quot;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">defineConfig</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">tailwindcss</span><span class="p">()],</span>
+<span class="p">})</span>
+</code></pre></div>
+
+<h2>Шаг 3. Первая секция на Tailwind</h2>
+
+<table>
+<thead>
+<tr>
+<th>Класс</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>py-20</code></td>
+<td><code>padding-block: 5rem</code> — сверху и снизу; шаг шкалы 0.25rem, 20 × 0.25 = 5</td>
+</tr>
+<tr>
+<td><code>grid grid-cols-4 gap-6</code></td>
+<td><code>display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem</code></td>
+</tr>
+<tr>
+<td><code>rounded-2xl</code></td>
+<td><code>border-radius: 1rem</code></td>
+</tr>
+<tr>
+<td><code>bg-white p-6</code></td>
+<td>белый фон, <code>padding: 1.5rem</code></td>
+</tr>
+<tr>
+<td><code>mb-4</code></td>
+<td><code>margin-bottom: 1rem</code></td>
+</tr>
+<tr>
+<td><code>text-3xl font-bold</code></td>
+<td>размер 1.875rem, <code>font-weight: 700</code></td>
+</tr>
+<tr>
+<td><code>bg-[#f1e4d6]</code></td>
+<td>значение в квадратных скобках — «своё», не из шкалы Tailwind</td>
+</tr>
+</tbody>
+</table>
+
+<p>Тема Tailwind:</p>
+<div class="hl"><pre><span></span><code><span class="p">@</span><span class="k">theme</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">--color-clay</span><span class="o">:</span><span class="w"> </span><span class="nt">oklch</span><span class="o">(</span><span class="nt">60</span><span class="p">.</span><span class="nc">1</span><span class="o">%</span><span class="w"> </span><span class="nt">0</span><span class="p">.</span><span class="nc">143</span><span class="w"> </span><span class="nt">38</span><span class="p">.</span><span class="nc">4</span><span class="o">);</span><span class="w"> </span><span class="c">/* #c65d3b — акцент */</span>
+<span class="w">  </span><span class="nt">--color-ink</span><span class="o">:</span><span class="w"> </span><span class="nt">oklch</span><span class="o">(</span><span class="nt">27</span><span class="p">.</span><span class="nc">6</span><span class="o">%</span><span class="w"> </span><span class="nt">0</span><span class="p">.</span><span class="nc">014</span><span class="w"> </span><span class="nt">48</span><span class="p">.</span><span class="nc">2</span><span class="o">);</span><span class="w"> </span><span class="c">/* #2e2622 — текст */</span>
+<span class="w">  </span><span class="nt">--color-muted</span><span class="o">:</span><span class="w"> </span><span class="nt">oklch</span><span class="o">(</span><span class="nt">50</span><span class="p">.</span><span class="nc">6</span><span class="o">%</span><span class="w"> </span><span class="nt">0</span><span class="p">.</span><span class="nc">021</span><span class="w"> </span><span class="nt">53</span><span class="p">.</span><span class="nc">7</span><span class="o">);</span><span class="w"> </span><span class="c">/* #6f625a — описания */</span>
+<span class="w">  </span><span class="nt">--color-sand</span><span class="o">:</span><span class="w"> </span><span class="nt">oklch</span><span class="o">(</span><span class="nt">92</span><span class="p">.</span><span class="nc">5</span><span class="o">%</span><span class="w"> </span><span class="nt">0</span><span class="p">.</span><span class="nc">024</span><span class="w"> </span><span class="nt">69</span><span class="p">.</span><span class="nc">6</span><span class="o">);</span><span class="w"> </span><span class="c">/* #f1e4d6 — фон преимуществ */</span>
+<span class="w">  </span><span class="nt">--color-cream</span><span class="o">:</span><span class="w"> </span><span class="nt">oklch</span><span class="o">(</span><span class="nt">97</span><span class="p">.</span><span class="nc">8</span><span class="o">%</span><span class="w"> </span><span class="nt">0</span><span class="p">.</span><span class="nc">008</span><span class="w"> </span><span class="nt">73</span><span class="p">.</span><span class="nc">7</span><span class="o">);</span><span class="w"> </span><span class="c">/* #fbf7f2 — фон страницы */</span>
+
+<span class="w">  </span><span class="nt">--font-sans</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Inter&quot;</span><span class="o">,</span><span class="w"> </span><span class="nt">sans-serif</span><span class="o">;</span>
+<span class="w">  </span><span class="nt">--font-serif</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Lora&quot;</span><span class="o">,</span><span class="w"> </span><span class="nt">serif</span><span class="o">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<details class="callout c-tip"><summary><span class="ci">💡</span> Подсказка 1 — намёк</summary><div class="cb"><p>Пройдитесь по старым правилам <code>.courses</code>, <code>.courses__list</code>, <code>.card</code> и его элементов и переведите каждое свойство в класс. Таблица из шага 3 и поиск на tailwindcss.com помогут: наберите там в поиске имя свойства CSS, например <code>aspect-ratio</code>.</p></div></details>
+
+<div class="callout c-info"><div class="ct"><span class="ci">📎</span> Если встретите</div><div class="cb"><ul>
+<li><strong>Bootstrap</strong> — в разметке классы <code>container</code>, <code>row</code>, <code>col-md-6</code>, <code>btn btn-primary</code>, подключение <code>bootstrap.min.css</code>. Готовая библиотека компонентов из 2010-х: быстро собрать типовой сайт, трудно сделать не похожим на Bootstrap. До сих пор встречается в админках и старых проектах. В новых — Tailwind или свой дизайн.</li>
+<li><strong>CSS-in-JS: styled-components, Emotion</strong> — стили прямо в JavaScript: <code>const Title = styled.h1\</code>font-size: 2rem;``. Был популярен в React-проектах 2017–2022 годов. Сейчас уступает CSS Modules и Tailwind: замедляет страницу и плохо дружит с серверными компонентами (модуль 11).</li>
+<li><strong>Tailwind 3 и старше</strong> — файлы <code>tailwind.config.js</code> и <code>postcss.config.js</code>, а в CSS три строки <code>@tailwind base; @tailwind components; @tailwind utilities;</code>. В Tailwind 4 настройка переехала в CSS: <code>@import "tailwindcss"</code> и <code>@theme</code>.</li>
+<li><strong><code>@apply</code></strong> — <code>.button { @apply px-4 py-2 rounded-full; }</code>: классы Tailwind внутри своего CSS. Работает, но сами авторы Tailwind советуют не увлекаться: получается БЭМ с лишним шагом.</li>
+</ul></div></div>
+
+<h2>Готово, когда</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Секции преимуществ и курсов свёрстаны классами Tailwind, их правил в <code>style.css</code> нет.</li>
+<li class="task-list-item"><input type="checkbox"/> Остальные стили лежат в <code>@layer base</code> и <code>@layer components</code>, страница выглядит как лендинг из модуля 2.</li>
+<li class="task-list-item"><input type="checkbox"/> Цвета макета заданы в <code>@theme</code> в <code>oklch</code>, в разметке <code>bg-sand</code>, <code>text-clay</code>, а не <code>[#…]</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Плашка «Новый набор» оформлена через <code>notice.module.css</code>, у неё класс с хешем.</li>
+</ul>
