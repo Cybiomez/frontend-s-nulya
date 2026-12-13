@@ -1,6 +1,7 @@
 /* Таблица привычек: строки — привычки, столбцы — дни недели */
 
 .scroll {
+  position: relative; /* скрытая подпись .visually-hidden в заголовке не вылезает за прокрутку */
   overflow-x: auto; /* на узком экране таблица прокручивается, а не ломает страницу */
   border-radius: var(--radius);
   background: var(--surface);
