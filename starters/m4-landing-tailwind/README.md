@@ -10,7 +10,7 @@
 |---|---|
 | `index.html`, `style.css` | лендинг на БЭМ, как в конце модуля 2 |
 | `package.json`, `package-lock.json` | Node-проект с Vite: `npm install`, затем `npm run dev` |
-| `reference/` | эталон после уроков 4.3 и 4.4: Tailwind v4, `@theme` с цветами в `oklch`, слои `@layer`, `:where()`, CSS Module. **Подсматривать после своей попытки** |
+| `reference/` | эталон после уроков 4.3 и 4.4: Tailwind v4, `@theme` с цветами в `oklch`, слои `@layer`, CSS Module. **Подсматривать после своей попытки** |
 
 ## Что изменилось в эталоне
 

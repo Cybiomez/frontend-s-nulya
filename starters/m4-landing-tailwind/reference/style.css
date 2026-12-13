@@ -26,8 +26,10 @@
     background-color: var(--color-cream);
   }
 
-  /* :where() обнуляет специфичность: заголовку можно поменять шрифт любым классом */
-  :where(h1, h2, h3) {
+  /* обычный селектор, не :where(): иначе его перебьёт preflight из того же слоя (урок 4.3) */
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-serif);
     font-weight: 700;
     line-height: 1.2;
