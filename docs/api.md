@@ -109,6 +109,7 @@
 | Свёрнутый блок | `<details class="callout c-<тип>"><summary>…</summary><div class="cb">…</div></details>` |
 | Типы блоков | `example` (что получится), `check` (должно получиться), `bug` (не получилось?), `tip` (подсказка), `info` (если встретите), `warning` |
 | Код | `<div class="hl"><pre><code>…</code></pre></div>`, внутри — `span` с классами подсветки Pygments (`k`, `s`, `nt`, `na`…) |
+| Схема-окно | `<figure class="hud hud-flow">` (ещё `hud-layers`, `hud-metrics`, `hud-compare`): `figcaption` с подписью и блоки с классами `hud-…`; читается и без стилей |
 | Чек-лист «Готово, когда» | `<li class="task-list-item"><input type="checkbox" disabled> …</li>` |
 | Таблицы, списки, `code` | обычные теги |
 
