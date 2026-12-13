@@ -311,7 +311,7 @@ function field(
   return { wrap, input };
 }
 
-// Форма входа. onSubmit(логин, пароль) — промис: успех — main.js сам перерисует страницу, ошибка — покажем под формой
+// Форма входа. onSubmit(логин, пароль) — промис: успех — main.ts сам перерисует страницу, ошибка — покажем под формой
 export function renderLogin(
   app: HTMLElement,
   onSubmit: (login: string, password: string) => Promise<void>,
