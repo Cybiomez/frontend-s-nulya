@@ -1,10 +1,11 @@
-/* Общие настройки */
+/* Ширина — по внешнему краю рамки */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Общие настройки */
 body {
   max-width: 720px;
   margin: 0 auto;
