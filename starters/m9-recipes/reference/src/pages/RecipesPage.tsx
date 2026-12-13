@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { RecipeCard } from "../components/RecipeCard.tsx";
 import { getRecipes } from "../api.ts";
 
-const TAGS = ["Italian", "Asian", "Dessert", "Vegetarian", "Breakfast"];
+const TAGS = ["Italian", "Asian", "Indian", "Mexican", "Quick"]; // метки, у которых на сервере есть рецепты
 
 export function RecipesPage() {
   const [searchParams] = useSearchParams();
