@@ -1,0 +1,19 @@
+/* Тренировка сверки для урока 2.5.
+   Подключите этот файл в index.html после style.css и найдите расхождения
+   с макетом наложением в PerfectPixel. Файл до сверки не читайте. */
+
+.hero__label {
+  margin-bottom: 2.5rem;
+}
+
+.features__list {
+  grid-template-columns: 240px 240px 240px 240px;
+}
+
+.courses__list {
+  gap: 1.25rem;
+}
+
+.card__price {
+  color: #2e2622;
+}
