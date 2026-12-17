@@ -16,7 +16,7 @@
 
 Откройте `index.html` через Live Server, затем `F12` → **Console**.
 
-Код без страницы (без `document`) работает и в терминале VS Code — в Node 22 и новее есть `fetch`:
+Код без страницы (без `document`) работает и в терминале VS Code — нужен Node 22.12 или новее, в нём есть `fetch`:
 
 ```
 node reference\script.js

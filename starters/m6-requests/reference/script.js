@@ -45,6 +45,20 @@ async function main() {
   console.time("одновременно");
   await Promise.all(["Москва", "Новосибирск", "Владивосток"].map((name) => showWeather(name)));
   console.timeEnd("одновременно");
+
+  // Один запрос падает (широты 999 нет): Promise.all отклонился бы целиком, allSettled даёт отчёт по каждому
+  const temperatures = await Promise.allSettled([
+    getTemperature(55.75, 37.62), // Москва
+    getTemperature(999, 37.62), // такой широты нет
+    getTemperature(43.12, 131.9), // Владивосток
+  ]);
+  for (const result of temperatures) {
+    if (result.status === "fulfilled") {
+      console.log(`${result.value} °C`);
+    } else {
+      console.log(`Не получилось: ${result.reason.message}`);
+    }
+  }
 }
 
 main();
