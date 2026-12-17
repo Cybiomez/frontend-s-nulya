@@ -25,7 +25,14 @@ function createTodoElement(todo) {
   text.className = "todo-item__text";
   text.textContent = todo.text;
 
-  label.append(checkbox, text);
+  // Дата создания (урок 5.9, шаг 9). У дел, добавленных раньше, поля created нет
+  const date = document.createElement("span");
+  date.className = "todo-item__date";
+  if (todo.created) {
+    date.textContent = new Date(todo.created).toLocaleDateString("ru-RU");
+  }
+
+  label.append(checkbox, text, date);
 
   const deleteButton = document.createElement("button");
   deleteButton.className = "todo-item__delete";

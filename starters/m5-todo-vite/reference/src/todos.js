@@ -2,7 +2,7 @@
 // получают массив и возвращают новый. Поэтому их можно проверить в Node: node check.js
 
 export function addTodo(todos, text) {
-  return [...todos, { id: crypto.randomUUID(), text, done: false }];
+  return [...todos, { id: crypto.randomUUID(), text, done: false, created: Date.now() }];
 }
 
 export function toggleTodo(todos, id) {

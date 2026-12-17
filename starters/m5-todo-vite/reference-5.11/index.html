@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Список дел</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main class="todo">
+    <h1 class="todo__title">Список дел</h1>
+
+    <!-- Урок 5.11: таймер «помидор» -->
+    <section class="timer" aria-label="Таймер «помидор»">
+      <p class="timer__time">25:00</p>
+      <div class="timer__buttons">
+        <button class="button timer__start" type="button">Старт</button>
+        <button class="button button--ghost timer__reset" type="button">Сброс</button>
+      </div>
+      <p class="timer__message" role="status"></p>
+    </section>
+
+    <form class="todo-form">
+      <label class="visually-hidden" for="todo-text">Новое дело</label>
+      <input class="todo-form__input" id="todo-text" name="text" type="text" placeholder="Что нужно сделать?" maxlength="100" autocomplete="off" required>
+      <button class="button" type="submit">Добавить</button>
+    </form>
+
+    <ul class="todo-list"></ul>
+
+    <!-- Урок 5.11: шаблон одного дела. Браузер его не показывает, скрипт копирует -->
+    <template id="todo-template">
+      <li class="todo-item">
+        <label class="todo-item__label">
+          <input class="todo-item__check" type="checkbox">
+          <span class="todo-item__text"></span>
+          <span class="todo-item__date"></span>
+        </label>
+        <button class="todo-item__delete" type="button">×</button>
+      </li>
+    </template>
+
+    <p class="todo-empty">Дел пока нет. Добавьте первое!</p>
+    <div class="todo-footer">
+      <p>Осталось сделать: <span class="todo-count">0</span></p>
+      <button class="button button--ghost todo-clear" type="button" hidden>Удалить сделанные</button>
+    </div>
+  </main>
+
+  <!-- Урок 5.11: окно подтверждения -->
+  <dialog class="confirm" aria-labelledby="confirm-title">
+    <h2 class="confirm__title" id="confirm-title">Удалить сделанные?</h2>
+    <p>Все отмеченные дела исчезнут из списка. Вернуть их не получится.</p>
+    <div class="confirm__buttons">
+      <button class="button button--ghost confirm__cancel" type="button">Отмена</button>
+      <button class="button button--danger confirm__ok" type="button">Удалить</button>
+    </div>
+  </dialog>
+
+  <!-- Урок 5.11: кнопка «Наверх» -->
+  <button class="button to-top" type="button" hidden>↑ Наверх</button>
+</body>
+</html>

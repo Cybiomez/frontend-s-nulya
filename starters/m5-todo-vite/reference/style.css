@@ -114,6 +114,13 @@ body {
   text-decoration: line-through;
 }
 
+.todo-item__date {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
 .todo-item__delete {
   padding: 0 0.5rem;
   border: 0;

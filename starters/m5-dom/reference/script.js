@@ -10,7 +10,7 @@ const lessons = [
   { number: "5.8", title: "Отладка", done: false },
   { number: "5.9", title: "localStorage и «Список дел»", done: false },
   { number: "5.10", title: "Модули ES и Vite", done: false },
-  { number: "5.11", title: "Проект модуля", done: false },
+  { number: "5.11", title: "Шаблоны, окна и таймеры", done: false },
 ];
 
 // ===== Урок 5.6: элементы страницы =====

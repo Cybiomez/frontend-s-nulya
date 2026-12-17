@@ -50,7 +50,14 @@ function createTodoElement(todo) {
   text.className = "todo-item__text";
   text.textContent = todo.text;
 
-  label.append(checkbox, text);
+  // Дата создания (шаг 9). У дел, добавленных раньше, поля created нет
+  const date = document.createElement("span");
+  date.className = "todo-item__date";
+  if (todo.created) {
+    date.textContent = new Date(todo.created).toLocaleDateString("ru-RU");
+  }
+
+  label.append(checkbox, text, date);
 
   const deleteButton = document.createElement("button");
   deleteButton.className = "todo-item__delete";
@@ -82,7 +89,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  todos = [...todos, { id: crypto.randomUUID(), text, done: false }];
+  todos = [...todos, { id: crypto.randomUUID(), text, done: false, created: Date.now() }];
   saveTodos();
   render();
   form.reset();
