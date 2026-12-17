@@ -11,6 +11,7 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="style.css">
+    <!-- урок 4.5: скрипт подключает CSS Module плашки -->
     <script type="module" src="main.js"></script>
   </head>
   <body>
@@ -31,7 +32,7 @@
     </header>
 
     <main>
-      <!-- Плашка на CSS Modules: класс ей ставит main.js -->
+      <!-- Плашка на CSS Modules (урок 4.5): класс ей ставит main.js -->
       <p id="notice">Новый набор в базовый курс — с 1 марта</p>
 
       <!-- Первый экран -->
@@ -56,11 +57,11 @@
         </div>
       </section>
 
-      <!-- Преимущества: четыре равные колонки — на Tailwind -->
-      <section class="bg-sand py-20" id="features">
+      <!-- Преимущества: одна колонка, с md — две, с lg — четыре. На Tailwind -->
+      <section class="bg-sand py-12 md:py-20" id="features">
         <div class="wrapper">
           <h2 class="section-title">Почему у нас спокойно</h2>
-          <ul class="grid grid-cols-4 gap-6">
+          <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <li class="rounded-2xl bg-white p-6">
               <p class="mb-4 font-serif text-3xl font-bold text-clay">01</p>
               <h3 class="mb-2 text-xl">Всё включено</h3>
@@ -85,11 +86,11 @@
         </div>
       </section>
 
-      <!-- Курсы: сетка карточек — на Tailwind -->
-      <section class="py-20" id="courses">
+      <!-- Курсы: карточки встают по одной, по две или по три сами. На Tailwind -->
+      <section class="py-12 md:py-20" id="courses">
         <div class="wrapper">
           <h2 class="section-title">Курсы и занятия</h2>
-          <ul class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+          <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6">
             <li class="relative overflow-hidden rounded-2xl bg-white">
               <span class="absolute top-4 left-4 rounded-full bg-clay px-3 py-1 text-sm font-semibold text-white">Хит</span>
               <img

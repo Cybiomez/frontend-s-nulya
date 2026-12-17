@@ -1,7 +1,11 @@
+/* Порядок слоёв: первым объявлением он и задаётся (урок 4.5).
+   theme, base, components, utilities — слои Tailwind, reset — свой, между base и components. */
+@layer theme, base, reset, components, utilities;
+
 @import "tailwindcss";
 
-/* ===== Тема: цвета и шрифты макета =====
-   Из каждой переменной Tailwind делает классы: --color-clay → bg-clay, text-clay, border-clay…
+/* ===== Тема: цвета и шрифты макета (урок 4.3) =====
+   Из каждой переменной Tailwind делает классы: --color-clay → bg-clay, text-clay, border-clay.
    Цвета записаны в oklch: светлота, насыщенность, оттенок. */
 
 @theme {
@@ -15,28 +19,72 @@
   --font-serif: "Lora", serif;
 }
 
-/* ===== База: теги без классов =====
-   Слой base идёт раньше utilities, поэтому любой класс Tailwind сильнее этих правил. */
+/* ===== Свой сброс (урок 4.5) =====
+   Слой reset слабее любых блоков и классов, а :where() обнуляет вес селектора. */
 
-@layer base {
-  body {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--color-ink);
-    background-color: var(--color-cream);
+@layer reset {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(html) {
+      scroll-behavior: smooth;
+    }
   }
 
-  /* обычный селектор, не :where(): иначе его перебьёт preflight из того же слоя (урок 4.3) */
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    line-height: 1.2;
+  /* переход по якорю не прячет заголовок секции под липкой шапкой */
+  :where([id]) {
+    scroll-margin-top: 9rem;
+  }
+
+  :where(:focus-visible) {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+
+  :where(a[href]) {
+    color: var(--color-clay);
+    text-underline-offset: 0.2em;
   }
 }
 
-/* ===== Компоненты: блоки по БЭМ, которые ещё не переписаны на Tailwind ===== */
+/* ===== База: теги без классов (урок 4.3) ===== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #2e2622;
+    background-color: #fbf7f2;
+  }
+
+  /* обычный селектор, не :where(): иначе его перебьёт preflight из того же слоя (урок 4.5) */
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: "Lora", serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ===== Компоненты: блоки по БЭМ, которые остались без Tailwind ===== */
 
 @layer components {
   .wrapper {
@@ -46,8 +94,8 @@
   }
 
   .section-title {
-    margin-bottom: 2.5rem;
-    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
   }
 
   .logo {
@@ -97,15 +145,23 @@
 
   .header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    gap: 0.75rem 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .nav {
+    order: 1;
+    width: 100%;
   }
 
   .nav__list {
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -119,17 +175,13 @@
   /* ===== Первый экран ===== */
 
   .hero {
-    padding: 4rem 0 6rem;
+    padding: 2rem 0 3rem;
   }
 
   .hero__inner {
     display: flex;
-    align-items: center;
-    gap: 3rem;
-  }
-
-  .hero__text {
-    flex: 1;
+    flex-direction: column;
+    gap: 2rem;
   }
 
   .hero__label {
@@ -140,7 +192,7 @@
 
   .hero__title {
     margin-bottom: 1.5rem;
-    font-size: 3.5rem;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
   }
 
   .hero__lead {
@@ -150,14 +202,13 @@
   }
 
   .hero__image {
-    width: 50%;
     border-radius: 24px;
   }
 
   /* ===== Мастерская ===== */
 
   .studio {
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
   }
 
   .studio__inner {
@@ -170,11 +221,8 @@
   }
 
   .studio__note {
-    position: absolute;
-    right: 32px;
-    bottom: 32px;
-    width: 380px;
-    padding: 2rem;
+    margin-top: 1rem;
+    padding: 1.5rem;
     border-radius: 16px;
     background-color: #ffffff;
   }
@@ -191,18 +239,22 @@
   /* ===== Подписка ===== */
 
   .signup {
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
   }
 
   .signup__inner {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 3rem;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
     border-radius: 24px;
     color: #ffffff;
     background-color: #c65d3b;
+  }
+
+  /* рамка фокуса из сброса цвета clay на фоне clay не видна — класс сильнее сброса (урок 4.5) */
+  .signup :focus-visible {
+    outline-color: #ffffff;
   }
 
   .signup__title {
@@ -212,17 +264,19 @@
 
   .signup__form {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
   }
 
   .signup__input {
-    width: 280px;
-    background-color: #ffffff;
+    flex: 1 1 14rem;
     padding: 0.875rem 1.25rem;
     border: none;
     border-radius: 999px;
     font-family: inherit;
     font-size: 1rem;
+    color: #2e2622;
+    background-color: #ffffff;
   }
 
   /* ===== Подвал ===== */
@@ -235,9 +289,8 @@
 
   .footer__inner {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 2rem;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .footer__text {
@@ -261,5 +314,83 @@
 
   .footer__copy {
     color: #cbbcb0;
+  }
+
+  /* ===== Планшет: от 48em (768px) ===== */
+
+  @media (width >= 48em) {
+    .section-title {
+      margin-bottom: 2.5rem;
+    }
+
+    .nav {
+      order: 0;
+      width: auto;
+    }
+
+    .nav__list {
+      gap: 2rem;
+    }
+
+    .header__inner {
+      flex-wrap: nowrap;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    .hero {
+      padding: 4rem 0 6rem;
+    }
+
+    .hero__inner {
+      flex-direction: row;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero__text {
+      flex: 1;
+    }
+
+    .hero__image {
+      width: 50%;
+    }
+
+    .studio,
+    .signup {
+      padding-bottom: 5rem;
+    }
+
+    .studio__note {
+      position: absolute;
+      right: 32px;
+      bottom: 32px;
+      width: 380px;
+      margin-top: 0;
+      padding: 2rem;
+    }
+
+    .footer__inner {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+
+  /* ===== Компьютер: от 64em (1024px) ===== */
+
+  @media (width >= 64em) {
+    .signup__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 3rem;
+    }
+
+    .signup__input {
+      flex: 0 0 280px;
+    }
   }
 }

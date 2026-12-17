@@ -40,8 +40,8 @@ img {
 }
 
 .section-title {
-  margin-bottom: 2.5rem;
-  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
 }
 
 .logo {
@@ -91,15 +91,23 @@ img {
 
 .header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  gap: 0.75rem 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.nav {
+  order: 1;
+  width: 100%;
 }
 
 .nav__list {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -113,17 +121,13 @@ img {
 /* ===== Первый экран ===== */
 
 .hero {
-  padding: 4rem 0 6rem;
+  padding: 2rem 0 3rem;
 }
 
 .hero__inner {
   display: flex;
-  align-items: center;
-  gap: 3rem;
-}
-
-.hero__text {
-  flex: 1;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .hero__label {
@@ -134,7 +138,7 @@ img {
 
 .hero__title {
   margin-bottom: 1.5rem;
-  font-size: 3.5rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
 }
 
 .hero__lead {
@@ -144,20 +148,18 @@ img {
 }
 
 .hero__image {
-  width: 50%;
   border-radius: 24px;
 }
 
 /* ===== Преимущества ===== */
 
 .features {
-  padding: 5rem 0;
+  padding: 3rem 0;
   background-color: #f1e4d6;
 }
 
 .features__list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   margin: 0;
   padding: 0;
@@ -190,12 +192,12 @@ img {
 /* ===== Курсы ===== */
 
 .courses {
-  padding: 5rem 0;
+  padding: 3rem 0;
 }
 
 .courses__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
   margin: 0;
   padding: 0;
@@ -250,7 +252,7 @@ img {
 /* ===== Мастерская ===== */
 
 .studio {
-  padding-bottom: 5rem;
+  padding-bottom: 3rem;
 }
 
 .studio__inner {
@@ -263,11 +265,8 @@ img {
 }
 
 .studio__note {
-  position: absolute;
-  right: 32px;
-  bottom: 32px;
-  width: 380px;
-  padding: 2rem;
+  margin-top: 1rem;
+  padding: 1.5rem;
   border-radius: 16px;
   background-color: #ffffff;
 }
@@ -284,15 +283,14 @@ img {
 /* ===== Подписка ===== */
 
 .signup {
-  padding-bottom: 5rem;
+  padding-bottom: 3rem;
 }
 
 .signup__inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
   border-radius: 24px;
   color: #ffffff;
   background-color: #c65d3b;
@@ -305,11 +303,12 @@ img {
 
 .signup__form {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
 .signup__input {
-  width: 280px;
+  flex: 1 1 14rem;
   padding: 0.875rem 1.25rem;
   border: none;
   border-radius: 999px;
@@ -327,9 +326,8 @@ img {
 
 .footer__inner {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .footer__text {
@@ -352,4 +350,95 @@ img {
 
 .footer__copy {
   color: #cbbcb0;
+}
+
+/* ===== Планшет: от 48em (768px) ===== */
+
+@media (width >= 48em) {
+  .section-title {
+    margin-bottom: 2.5rem;
+  }
+
+  .nav {
+    order: 0;
+    width: auto;
+  }
+
+  .nav__list {
+    gap: 2rem;
+  }
+
+  .header__inner {
+    flex-wrap: nowrap;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .hero {
+    padding: 4rem 0 6rem;
+  }
+
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero__text {
+    flex: 1;
+  }
+
+  .hero__image {
+    width: 50%;
+  }
+
+  .features,
+  .courses {
+    padding: 5rem 0;
+  }
+
+  .features__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .studio,
+  .signup {
+    padding-bottom: 5rem;
+  }
+
+  .studio__note {
+    position: absolute;
+    right: 32px;
+    bottom: 32px;
+    width: 380px;
+    margin-top: 0;
+    padding: 2rem;
+  }
+
+  .footer__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+/* ===== Компьютер: от 64em (1024px) ===== */
+
+@media (width >= 64em) {
+  .features__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .signup__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem;
+  }
+
+  .signup__input {
+    flex: 0 0 280px;
+  }
 }
