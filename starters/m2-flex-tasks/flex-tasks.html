@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox: мини-задания</title>
+  <style>
+    body {
+      max-width: 700px;
+      margin: 2rem;
+      font-family: sans-serif;
+    }
+
+    .tags,
+    .search,
+    .layout,
+    .product {
+      margin-bottom: 2rem;
+      padding: 0.5rem;
+      border: 2px dashed #999999;
+    }
+
+    .tag,
+    .layout__aside,
+    .layout__main,
+    .product__price {
+      padding: 0.5rem 0.75rem;
+      background-color: #f1e4d6;
+    }
+
+    /* ваши правила — ниже */
+  </style>
+</head>
+<body>
+  <!-- 1. Теги -->
+  <ul class="tags">
+    <li class="tag">Гончарный круг</li>
+    <li class="tag">Лепка руками</li>
+    <li class="tag">Глазурь</li>
+    <li class="tag">Обжиг</li>
+    <li class="tag">Для пары</li>
+    <li class="tag">Выходные</li>
+    <li class="tag">Подарочный сертификат</li>
+  </ul>
+
+  <!-- 2. Поиск -->
+  <form class="search" action="#">
+    <input class="search__input" type="search" placeholder="Поиск по курсам" aria-label="Поиск по курсам">
+    <button class="search__button" type="submit">Найти курс</button>
+  </form>
+
+  <!-- 3. Боковая колонка -->
+  <div class="layout">
+    <div class="layout__aside">Меню раздела</div>
+    <div class="layout__main">Основной текст страницы.</div>
+  </div>
+
+  <!-- 4. Товар -->
+  <div class="product">
+    <h3 class="product__title">Чашка «Утро»</h3>
+    <p class="product__price">900 ₽</p>
+    <img class="product__image" src="https://alden-mycelium.ru/learn/media/krug-cup-300x200.jpg" alt="Чашка «Утро»" width="300" height="200">
+  </div>
+</body>
+</html>
