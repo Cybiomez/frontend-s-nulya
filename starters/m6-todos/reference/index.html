@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дела на сервере</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Дела на сервере</h1>
+    <p class="page__lead">Учебный сервер DummyJSON отвечает на все запросы, но ничего не сохраняет: после перезагрузки страницы список снова такой, как был.</p>
+
+    <form class="add">
+      <label class="visually-hidden" for="new-todo">Новое дело</label>
+      <input class="add__input" id="new-todo" name="todo" type="text" placeholder="Что сделать?"
+        required autocomplete="off">
+      <button class="button" type="submit">Добавить</button>
+    </form>
+
+    <p class="status" role="status"></p>
+    <ul class="todos"></ul>
+
+    <section class="upload">
+      <h2 class="upload__title">Картинка к списку</h2>
+      <form class="upload__form">
+        <label class="upload__label" for="photo">PNG или JPEG, не больше 500 КБ</label>
+        <input class="upload__input" id="photo" name="photo" type="file" accept="image/png, image/jpeg">
+        <img class="upload__preview" alt="Выбранная картинка" hidden>
+        <button class="button" type="submit">Отправить</button>
+        <p class="upload__status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="confirm" aria-labelledby="confirm-title">
+    <h2 class="confirm__title" id="confirm-title">Удалить дело?</h2>
+    <p class="confirm__text"></p>
+    <div class="confirm__buttons">
+      <button class="button button--ghost confirm__cancel" type="button">Отмена</button>
+      <button class="button button--danger confirm__ok" type="button">Удалить</button>
+    </div>
+  </dialog>
+</body>
+</html>

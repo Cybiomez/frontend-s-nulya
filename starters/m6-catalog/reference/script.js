@@ -1,4 +1,4 @@
-// Урок 6.6: список с сервера — страницы, фильтр, поиск
+// Урок 6.8: список с сервера — страницы, фильтр, поиск
 const queryInput = document.querySelector("#query");
 const categorySelect = document.querySelector("#category");
 const status = document.querySelector(".status");
