@@ -1,6 +1,7 @@
-// Урок 6.8: список с сервера — страницы, фильтр, поиск
+// Эталон после урока 6.9: страницы, фильтр, сортировка, поиск с debounce, отмена запросов, кэш
 const queryInput = document.querySelector("#query");
 const categorySelect = document.querySelector("#category");
+const sortSelect = document.querySelector("#sort");
 const status = document.querySelector(".status");
 const list = document.querySelector(".products");
 const pager = document.querySelector(".pager");
@@ -41,12 +42,18 @@ const PAGE_SIZE = 12;
 const FIELDS = "title,price,thumbnail,category,rating"; // только нужные поля — ответ меньше
 
 // Всё, что выбрал человек, — в одном объекте. Любое действие меняет его и вызывает loadProducts()
-const state = { query: "", category: "", page: 1 };
+const state = { query: "", category: "", sort: "", page: 1 };
 let controller = null; // AbortController текущего запроса
+const cache = new Map(); // адрес → ответ сервера: уже открытые и заранее загруженные страницы
 
 // Адрес запроса по состоянию. Поиск и категорию DummyJSON вместе не умеет: при поиске категория не учитывается
-function buildUrl({ query, category, page }) {
+function buildUrl({ query, category, sort, page }) {
   const params = new URLSearchParams({ limit: PAGE_SIZE, skip: (page - 1) * PAGE_SIZE, select: FIELDS });
+  if (sort) {
+    const [sortBy, order] = sort.split("-"); // "price-asc" → "price" и "asc"
+    params.set("sortBy", sortBy);
+    params.set("order", order);
+  }
   if (query) {
     params.set("q", query);
     return `${API}/search?${params}`;
@@ -72,6 +79,7 @@ function renderPager(total) {
 
 function render(data) {
   list.replaceChildren(...data.products.map(createCard));
+  list.removeAttribute("aria-busy");
   renderPager(data.total);
   if (data.total === 0) {
     showStatus(state.query ? `По запросу «${state.query}» ничего не нашлось.` : "В этой категории пусто.");
@@ -80,6 +88,23 @@ function render(data) {
     const to = data.skip + data.products.length;
     showStatus(`Товары ${from}–${to} из ${data.total}`);
   }
+  prefetchNext(data.total); // заодно — следующую страницу заранее
+}
+
+// Следующая страница — в кэш, пока человек смотрит эту. Без signal: новый запрос её не отменяет
+async function prefetchNext(total) {
+  const url = buildUrl({ ...state, page: state.page + 1 });
+  if (state.page * PAGE_SIZE >= total || cache.has(url)) {
+    return; // следующей страницы нет или она уже в кэше
+  }
+  try {
+    const response = await fetch(url);
+    if (response.ok) {
+      cache.set(url, await response.json());
+    }
+  } catch {
+    // не вышло заранее — загрузим по щелчку, как обычно
+  }
 }
 
 async function loadProducts() {
@@ -87,16 +112,22 @@ async function loadProducts() {
   if (controller) {
     controller.abort();
   }
+  const url = buildUrl(state);
+  if (cache.has(url)) {
+    render(cache.get(url)); // эту страницу уже загружали — без запроса
+    return;
+  }
   controller = new AbortController();
   list.setAttribute("aria-busy", "true");
   showStatus("Загрузка…");
   try {
-    const response = await fetch(buildUrl(state), { signal: controller.signal });
+    const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) {
       throw new Error(`Сервер ответил ошибкой ${response.status}`);
     }
-    render(await response.json());
-    list.removeAttribute("aria-busy");
+    const data = await response.json();
+    cache.set(url, data);
+    render(data);
   } catch (error) {
     if (error.name === "AbortError") {
       return; // отменили сами, потому что начался новый запрос, — это не ошибка
@@ -140,6 +171,13 @@ const searchLater = debounce(() => {
 }, 400);
 
 queryInput.addEventListener("input", searchLater);
+
+// Сортировка работает и с поиском, и с категорией — их не сбрасываем
+sortSelect.addEventListener("change", () => {
+  state.sort = sortSelect.value;
+  state.page = 1;
+  loadProducts();
+});
 
 categorySelect.addEventListener("change", () => {
   state.category = categorySelect.value;

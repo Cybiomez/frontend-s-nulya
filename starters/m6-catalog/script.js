@@ -1,6 +1,7 @@
-// Урок 6.8: список с сервера — страницы, фильтр, поиск
+// Уроки 6.8 и 6.9: список с сервера — страницы, фильтр, сортировка, поиск, кэш
 const queryInput = document.querySelector("#query");
 const categorySelect = document.querySelector("#category");
+const sortSelect = document.querySelector("#sort");
 const status = document.querySelector(".status");
 const list = document.querySelector(".products");
 const pager = document.querySelector(".pager");

@@ -104,7 +104,7 @@ export function renderWeather(place, data, isFav) {
   );
 
   weather.replaceChildren(card);
-  // Прогноз по дням — только если его запросили (параметр daily, урок 6.9)
+  // Прогноз по дням — только если его запросили (параметр daily, урок 6.10)
   if (data.daily) {
     weather.append(el("h2", "section-title", "Прогноз по дням"), renderDays(data.daily));
   }
