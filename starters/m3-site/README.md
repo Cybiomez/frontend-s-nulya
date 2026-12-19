@@ -2,8 +2,8 @@
 
 Личная страница из модуля 1, переписанная по договорённостям модуля 2. Внешне почти та же, но внутри:
 
-- классы по БЭМ (урок 2.6): `header__inner`, `hero__photo`, `card__title`;
-- контейнер `.container` с `max-width` и `margin-inline: auto` (урок 2.1);
+- классы по БЭМ (урок 2.8): `header__inner`, `hero__photo`, `card__title`;
+- контейнер `.container` с `max-width` и `margin-inline: auto` (урок 2.2);
 - фото и рассказ о себе объединены в первый экран `.hero`;
 - проекты — список карточек `.projects`, контакты — список `.contacts`.
 

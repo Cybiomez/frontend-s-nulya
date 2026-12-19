@@ -86,13 +86,13 @@
 
 ### `GET lessons/<id>` — урок целиком
 
-Например, `GET lessons/2-3`. Ответ:
+Например, `GET lessons/2-5`. Ответ:
 
 ```json
 {
-  "id": "2-3", "num": "2.3", "title": "Grid", "module": 2, "optional": false,
+  "id": "2-5", "num": "2.5", "title": "Grid", "module": 2, "optional": false,
   "lead": "Grid — способ раскладывать элементы…",
-  "prev": "2-2", "next": "2-4",
+  "prev": "2-4", "next": "2-6",
   "html": "<div class=\"callout c-example\">…"
 }
 ```
