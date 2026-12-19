@@ -90,7 +90,7 @@
 
 ```json
 {
-  "id": "2-5", "num": "2.5", "title": "Grid", "module": 2, "optional": false,
+  "id": "2-5", "num": "2.5", "title": "Grid — колонки, доли и линии", "module": 2, "optional": false,
   "lead": "Grid — способ раскладывать элементы…",
   "prev": "2-4", "next": "2-6",
   "html": "<div class=\"callout c-example\">…"
