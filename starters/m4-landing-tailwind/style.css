@@ -309,6 +309,7 @@ img {
 
 .signup__input {
   flex: 1 1 14rem;
+  min-width: 0;
   padding: 0.875rem 1.25rem;
   border: none;
   border-radius: 999px;
@@ -333,6 +334,10 @@ img {
 .footer__text {
   margin-top: 0.5rem;
   color: #cbbcb0;
+}
+
+.footer__address {
+  font-style: normal;
 }
 
 .footer__contacts {
@@ -438,7 +443,12 @@ img {
     padding: 3rem;
   }
 
+  .signup__form {
+    flex-shrink: 0;
+  }
+
   .signup__input {
-    flex: 0 0 280px;
+    flex: none;
+    width: 280px;
   }
 }
