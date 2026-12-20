@@ -116,4 +116,6 @@
 | Карточка «Вдвоём» | `https://alden-mycelium.ru/learn/media/krug-course-3-600x400.jpg` | Два человека лепят вместе |
 | Мастерская | `https://alden-mycelium.ru/learn/media/krug-studio-1072x480.jpg` | Мастерская с гончарными кругами |
 
+Фото — с Unsplash, по лицензии Unsplash (можно использовать бесплатно, без разрешения автора): первый экран — Earl Wilcox ([снимок](https://unsplash.com/photos/-aebrWVmr80)), «Пробное занятие» — Earl Wilcox ([снимок](https://unsplash.com/photos/iUbsw_VOkbM)), «Базовый курс» — tommao wang ([снимок](https://unsplash.com/photos/zK9eLrYD0zo); высокий кадр `krug-course-2-600x900.jpg` — тот же снимок), «Вдвоём» — Vitaly Gariev ([снимок](https://unsplash.com/photos/Q0c23u5B11o)), мастерская — Vitaly Gariev ([снимок](https://unsplash.com/photos/VKiACbvCdBA)).
+
 Мастерская «Круг», её адрес, телефон и почта вымышлены.
