@@ -17,7 +17,7 @@ function toPlace(city) {
   return {
     id: city.id,
     name: city.name,
-    // «Татарстан, Россия»; filter(Boolean) выбрасывает пустое: у некоторых мест нет области
+    // «Татарстан, Россия»; filter(Boolean) выбрасывает пустое: у некоторых мест нет области или страны
     region: [city.admin1, city.country].filter(Boolean).join(", "),
     latitude: city.latitude,
     longitude: city.longitude,
