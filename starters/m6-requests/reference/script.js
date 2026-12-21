@@ -19,7 +19,7 @@ async function findCity(name) {
   return data.results ? data.results[0] : undefined;
 }
 
-// Задание: «Казань: −4 °C» — сначала город, потом погода по его координатам
+// Задание: «Казань, Россия: -4 °C» — сначала город, потом погода по его координатам
 async function showWeather(name) {
   const city = await findCity(name);
   if (!city) {
