@@ -1,4 +1,4 @@
-// Данные учебника — копия папки data/ из репозитория учебника.
+// Данные учебника — копия папки data/ из архива data.zip с сайта учебника.
 // Vite превращает импорт JSON в обычный объект JS.
 import modules from "./data/modules.json";
 import lesson43 from "./data/lessons/4-3.json";
