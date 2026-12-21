@@ -119,4 +119,9 @@ document.addEventListener("keydown", (event) => {
     noteCounter.textContent = 0;
     noteInput.blur();
   }
+
+  if (event.ctrlKey && event.code === "KeyK") {
+    event.preventDefault();
+    noteInput.focus();
+  }
 });
